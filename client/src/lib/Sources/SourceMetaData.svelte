@@ -42,8 +42,9 @@
     <div>
       {#if pmd.publisher.issuing_authority}
         <DescriptionList tag="dt" class={dtClass}>Issuing Authority</DescriptionList>
-        <DescriptionList tag="dd" class={ddClass}>{pmd.publisher.issuing_authority}</DescriptionList
-        >
+        <DescriptionList tag="dd" class={ddClass}>
+          {pmd.publisher.issuing_authority}
+        </DescriptionList>
       {/if}
     </div>
     {#if extension}

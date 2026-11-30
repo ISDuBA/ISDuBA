@@ -49,8 +49,9 @@
               {@const count = stats[key]?.[i][1]}
               <TableBodyCell
                 class={`${tdClass} ${typeof count === "number" && count !== 0 ? "" : "!text-gray-400"}`}
-                >{count ?? 0}</TableBodyCell
               >
+                {count ?? 0}
+              </TableBodyCell>
             {/each}
           </tr>
         {/each}

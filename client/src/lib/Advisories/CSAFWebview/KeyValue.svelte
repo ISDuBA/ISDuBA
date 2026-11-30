@@ -62,8 +62,8 @@
             </TableBodyCell>
           </TableBodyRow>
         {:else}
-          <TableBodyRow color="default"
-            ><TableBodyCell class={cellStyle}>{key}</TableBodyCell>
+          <TableBodyRow color="default">
+            <TableBodyCell class={cellStyle}>{key}</TableBodyCell>
             <TableBodyCell class={cellStyle}>
               {#if typeof values[index] === "string" && values[index].startsWith && values[index].startsWith("https://")}
                 <Link class="underline" href={values[index]}>

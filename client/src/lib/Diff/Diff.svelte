@@ -126,9 +126,9 @@
     {#if showTitle}
       <Label class="text-lg">{title}</Label>
     {/if}
-    <span class={`${title ? "text-gray-700 dark:text-gray-300" : "text-sm text-gray-500"}`}
-      >{diff.length} changes</span
-    >
+    <span class={`${title ? "text-gray-700 dark:text-gray-300" : "text-sm text-gray-500"}`}>
+      {diff.length} changes
+    </span>
     <Accordion flush multiple class={title ? "mt-8" : "mt-1"}>
       <AccordionItem bind:open={isAddSectionOpen} class={accordionItemDefaultClass}>
         {#snippet header()}

@@ -313,8 +313,10 @@
         modalCallback();
       }}
       color="red"
-      class="me-2">Yes, I'm sure</Button
+      class="me-2"
     >
+      Yes, I'm sure
+    </Button>
     <Button color="alternative">No, cancel</Button>
   </div>
 </Modal>
@@ -343,16 +345,17 @@
           <DescriptionList tag="dt" class={dtClass}>Loading</DescriptionList>
           <DescriptionList tag="dt" class={dtClass + " mr-1"}>Queued</DescriptionList>
           <div>
-            <DescriptionList tag="dt" class={dtClass + " mr-1"}>Imported (last 24h)</DescriptionList
-            >
+            <DescriptionList tag="dt" class={dtClass + " mr-1"}>
+              Imported (last 24h)
+            </DescriptionList>
             <div class="mt-1 mb-1 h-1 min-h-1">
               <div class="progressmeter">
-                <span class="w-full"
-                  ><span
+                <span class="w-full">
+                  <span
                     style="animation-duration: {shortLoadInterval * longLoadMultiplier}s"
                     class="infiniteprogress bg-primary-500"
-                  ></span></span
-                >
+                  ></span>
+                </span>
               </div>
             </div>
           </div>

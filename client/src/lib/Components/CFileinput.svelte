@@ -55,8 +55,10 @@
     }}
     class="rounded-none rounded-l-lg border-r-0"
     color={browseButtonColor}
-    {disabled}>Browse...</Button
+    {disabled}
   >
+    Browse...
+  </Button>
   <Label
     class={`flex min-h-full w-full min-w-48 items-center border border-gray-300 ps-4 dark:border-gray-500 dark:bg-gray-600 ${clearable ? "" : "rounded-r-lg"}`}
     for={id}

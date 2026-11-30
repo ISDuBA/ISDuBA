@@ -301,17 +301,17 @@
             <div class="md:mb-1" title={docA.document.title}>
               {docA.document.title}
               {#if docA.document.tracking.status !== "final"}
-                <span class="text-sm text-gray-600 dark:text-slate-300"
-                  >({docA.document.tracking.status})</span
-                >
+                <span class="text-sm text-gray-600 dark:text-slate-300">
+                  ({docA.document.tracking.status})
+                </span>
               {/if}
             </div>
-            <span class="text-sm text-gray-600 dark:text-slate-300"
-              >{getPublisher(docA.document.publisher.name)}</span
-            >
-            <span class="text-sm text-gray-600 dark:text-slate-300"
-              >Version: {docA.document.tracking.version}</span
-            >
+            <span class="text-sm text-gray-600 dark:text-slate-300">
+              {getPublisher(docA.document.publisher.name)}
+            </span>
+            <span class="text-sm text-gray-600 dark:text-slate-300">
+              Version: {docA.document.tracking.version}
+            </span>
           </div>
         {:else}
           <div class="flex flex-col gap-2">
@@ -346,17 +346,17 @@
             <div class="md:mb-1" title={docB.document.title}>
               {docB.document.title}
               {#if docB.document.tracking.status !== "final"}
-                <span class="text-sm text-gray-600 dark:text-slate-300"
-                  >({docB.document.tracking.status})</span
-                >
+                <span class="text-sm text-gray-600 dark:text-slate-300">
+                  ({docB.document.tracking.status})
+                </span>
               {/if}
             </div>
-            <span class="text-sm text-gray-600 dark:text-slate-300"
-              >{getPublisher(docB.document.publisher.name)}</span
-            >
-            <span class="text-sm text-gray-600 dark:text-slate-300"
-              >Version: {docB.document.tracking.version}</span
-            >
+            <span class="text-sm text-gray-600 dark:text-slate-300">
+              {getPublisher(docB.document.publisher.name)}
+            </span>
+            <span class="text-sm text-gray-600 dark:text-slate-300">
+              Version: {docB.document.tracking.version}
+            </span>
           </div>
         {:else}
           <div class:flex={true} class:flex-col={true} class:gap-2={true} class:invisible={!docA}>
@@ -442,8 +442,10 @@
               <TableBodyCell class={tdClass}>
                 <span
                   class="block overflow-hidden text-ellipsis whitespace-nowrap md:w-44 lg:w-60 xl:w-96"
-                  title={doc.title}>{doc.title}</span
+                  title={doc.title}
                 >
+                  {doc.title}
+                </span>
               </TableBodyCell>
               <TableBodyCell class={tdClass}>{doc.expired}</TableBodyCell>
               <TableBodyCell class={tdClass}>{document.file.filename}</TableBodyCell>

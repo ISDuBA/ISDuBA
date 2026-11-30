@@ -68,8 +68,10 @@
                 <div class="flex flex-row items-baseline">
                   <small
                     class="mb-1 w-40 text-xs text-slate-400 dark:text-slate-600"
-                    title={event.time}>{`${getReadableDateString(event.time, intlFormat)}`}</small
+                    title={event.time}
                   >
+                    {`${getReadableDateString(event.time, intlFormat)}`}
+                  </small>
                   <small class="ml-1 flex-grow">
                     {#if event.event_type === "state_change"}
                       Statechange ({event.actor})
@@ -95,9 +97,9 @@
     </TableBody>
   </Table>
   {#if historyEntries.length === 0}
-    <span class="mr-auto ml-auto text-gray-400 dark:text-gray-400"
-      >{fullHistory ? "No entries" : "No comments"}</span
-    >
+    <span class="mr-auto ml-auto text-gray-400 dark:text-gray-400">
+      {fullHistory ? "No entries" : "No comments"}
+    </span>
   {/if}
   <div class="mt-6 flex flex-row justify-end gap-2">
     {#if additionalButtons}
@@ -110,16 +112,20 @@
         class={`h-7 py-1 text-xs ${!fullHistory ? "bg-gray-200 hover:bg-gray-100 dark:bg-gray-600 dark:hover:bg-gray-700" : ""}`}
         onclick={() => {
           fullHistory = false;
-        }}>Comments</Button
+        }}
       >
+        Comments
+      </Button>
       <Button
         size="xs"
         color="light"
         class={`h-7 py-1 text-xs ${fullHistory ? "bg-gray-200 hover:bg-gray-100 dark:bg-gray-600 dark:hover:bg-gray-700" : ""}`}
         onclick={() => {
           fullHistory = true;
-        }}>History</Button
+        }}
       >
+        History
+      </Button>
     </ButtonGroup>
   </div>
 </div>

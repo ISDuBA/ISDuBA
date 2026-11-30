@@ -664,18 +664,24 @@
           <Button
             onclick={() => {
               selectPredefinedRange("day");
-            }}>Day</Button
+            }}
           >
+            Day
+          </Button>
           <Button
             onclick={() => {
               selectPredefinedRange("month");
-            }}>Month</Button
+            }}
           >
+            Month
+          </Button>
           <Button
             onclick={() => {
               selectPredefinedRange("year");
-            }}>Year</Button
+            }}
           >
+            Year
+          </Button>
         </ButtonGroup>
       </div>
     {/if}

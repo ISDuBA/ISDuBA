@@ -91,12 +91,12 @@
             {#if header.progressDuration}
               <div class="mt-1 h-1 min-h-1">
                 <div class="progressmeter">
-                  <span class="w-full"
-                    ><span
+                  <span class="w-full">
+                    <span
                       style="animation-duration: {header.progressDuration}s"
                       class="infiniteprogress bg-primary-500"
-                    ></span></span
-                  >
+                    ></span>
+                  </span>
                 </div>
               </div>
             {/if}

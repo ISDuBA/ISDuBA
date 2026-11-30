@@ -157,15 +157,15 @@
                 </div>
               </TableBodyCell>
               {#if source.id !== 0}
-                <TableBodyCell class={`${tdClass} break-all whitespace-normal`}
-                  >{source.url}</TableBodyCell
-                >
+                <TableBodyCell class={`${tdClass} break-all whitespace-normal`}>
+                  {source.url}
+                </TableBodyCell>
                 <TableBodyCell class={tdClass}>
                   <Circle pack={source.active ? "filled" : "basic"} />
                 </TableBodyCell>
-                <TableBodyCell class={tdClass}
-                  >{source.stats?.downloading}/{source.stats?.waiting}</TableBodyCell
-                >
+                <TableBodyCell class={tdClass}>
+                  {source.stats?.downloading}/{source.stats?.waiting}
+                </TableBodyCell>
                 <TableBodyCell class={tdClass}>
                   <Circle pack={source.healthy ? "filled" : "basic"} />
                 </TableBodyCell>
