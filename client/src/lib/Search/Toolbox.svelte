@@ -24,14 +24,14 @@
       class="rounded-none rounded-t-md border-b-0"
       color="light"
     >
-      <span class="me-2"
-        >Diff {docA
+      <span class="me-2">
+        Diff {docA
           ? `${docA?.document?.title.substring(0, 25)}${docA?.document?.title.length > 25 ? "..." : ""}`
           : ""}
         {docB
           ? ` - ${docB?.document?.title.substring(0, 25)}${docB?.document?.title.length > 25 ? "..." : ""}`
-          : ""}</span
-      >
+          : ""}
+      </span>
       <Img src="plus-minus.svg" class="h-4 min-w-4 dark:invert" />
     </Button>
   </div>

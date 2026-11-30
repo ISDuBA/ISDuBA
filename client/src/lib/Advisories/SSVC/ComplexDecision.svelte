@@ -49,8 +49,9 @@
                   name={child.label}
                   value={option.label}
                   class="flex flex-col text-xs tracking-tight"
-                  ><span class="mt-2">{option.label}</span></Radio
                 >
+                  <span class="mt-2">{option.label}</span>
+                </Radio>
               </div>
             {/each}
           </div>

@@ -357,8 +357,10 @@
           <div>
             <Label
               class={wasNameEdited && currentSearch.name === "" ? "text-red-500" : ""}
-              for="query-name">Name:</Label
+              for="query-name"
             >
+              Name:
+            </Label>
             <Input
               disabled={!isAllowedToEdit}
               id="query-name"
@@ -371,8 +373,9 @@
           <div class="mb-2">
             <small
               class={wasNameEdited && currentSearch.name === "" ? "text-red-500" : "text-gray-400"}
-              >Required</small
             >
+              Required
+            </small>
           </div>
         </div>
         <div class="mb-4 flex w-1/3 min-w-56 flex-col gap-x-2 md:mb-0 md:min-w-96">
@@ -392,8 +395,10 @@
             checked={currentSearch.global}
             onChanged={() => {
               currentSearch.global = !currentSearch.global;
-            }}>Global</CCheckbox
+            }}
           >
+            Global
+          </CCheckbox>
         </div>
       {/if}
       <div class="flex flex-row items-center gap-x-2">
@@ -402,8 +407,10 @@
           disabled={!isAllowedToEdit}
           onChanged={() => {
             currentSearch.dashboard = !currentSearch.dashboard;
-          }}>Dashboard</CCheckbox
+          }}
         >
+          Dashboard
+        </CCheckbox>
       </div>
       <div class="flex flex-row items-center gap-x-2">
         <CCheckbox bind:checked={hide}>Hide</CCheckbox>
@@ -429,9 +436,9 @@
         }}
       ></TypeToggle>
     </div>
-    <small class:text-red-500={noColumnSelected} class:text-gray-400={!noColumnSelected}
-      >Select at least 1 column</small
-    >
+    <small class:text-red-500={noColumnSelected} class:text-gray-400={!noColumnSelected}>
+      Select at least 1 column
+    </small>
     <div class="mt-2">
       <div class="mb-2 flex flex-row">
         <div class="me-2 ml-6 w-1/3 min-w-40">Column</div>
@@ -512,8 +519,8 @@
         <div class="my-2 ml-auto flex flex-row flex-wrap gap-3">
           {#if !loading}
             <Button onclick={testQuery} color="light">
-              <TestTube class="me-2" /> Test query</Button
-            >
+              <TestTube class="me-2" /> Test query
+            </Button>
           {/if}
           {#if loading}
             <Button
@@ -522,8 +529,10 @@
                 loading = false;
                 unsetMessages();
               }}
-              color="light"><StopCircle /> Abort query</Button
+              color="light"
             >
+              <StopCircle /> Abort query
+            </Button>
           {/if}
           <Button
             onclick={() => {
@@ -534,11 +543,13 @@
               }
               queryCount = null;
             }}
-            color="light"><Undo class="me-2 text-xl" /> Reset</Button
+            color="light"
           >
-          <Button disabled={disableSave} onclick={saveQuery} color="green"
-            ><Save class="me-2" pack="filled" /> Save</Button
-          >
+            <Undo class="me-2 text-xl" /> Reset
+          </Button>
+          <Button disabled={disableSave} onclick={saveQuery} color="green">
+            <Save class="me-2" pack="filled" /> Save
+          </Button>
         </div>
       </div>
     </div>

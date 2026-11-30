@@ -41,8 +41,8 @@
   on version: {version?.version}
   {otherStatusAvailable ? `(${version?.tracking_status})` : ""}
 {:else}
-  <A class="text-primary-700 dark:text-primary-400" href={`${pathPrefix}${documentID}/`}
-    >on version: {version?.version}
-    {otherStatusAvailable ? `(${version?.tracking_status})` : ""}</A
-  >
+  <A class="text-primary-700 dark:text-primary-400" href={`${pathPrefix}${documentID}/`}>
+    on version: {version?.version}
+    {otherStatusAvailable ? `(${version?.tracking_status})` : ""}
+  </A>
 {/if}

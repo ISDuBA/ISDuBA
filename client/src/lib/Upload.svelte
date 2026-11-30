@@ -118,9 +118,9 @@
       <div class="flex w-fit gap-2">
         <span>Uploading ...</span>
         <div class="w-fit min-w-8">
-          <span class="min-w-16">{uploadInfo?.length}</span>/<span class="min-w-16"
-            >{files?.length ?? 1}</span
-          >
+          <span class="min-w-16">{uploadInfo?.length}</span>/<span class="min-w-16">
+            {files?.length ?? 1}
+          </span>
         </div>
       </div>
     {/if}
@@ -129,8 +129,10 @@
         onclick={() => {
           cancel();
         }}
-        color="red">Cancel</Button
+        color="red"
       >
+        Cancel
+      </Button>
     {/if}
     <Button
       onclick={async () => {
@@ -147,8 +149,10 @@
         });
       }}
       color="primary"
-      disabled={isUploading || !files || files.length === 0}>Upload</Button
+      disabled={isUploading || !files || files.length === 0}
     >
+      Upload
+    </Button>
   </div>
   {#if filesCache}
     {#if !isUploading}
@@ -163,24 +167,24 @@
           <TableBody>
             <TableBodyRow>
               <TableBodyCell>
-                <Radio bind:group={filterBy} labelClass="justify-center" value="successful"
-                  >{successCount}</Radio
-                >
+                <Radio bind:group={filterBy} labelClass="justify-center" value="successful">
+                  {successCount}
+                </Radio>
               </TableBodyCell>
               <TableBodyCell>
-                <Radio bind:group={filterBy} labelClass="justify-center" value="duplicate"
-                  >{duplicateCount}</Radio
-                >
+                <Radio bind:group={filterBy} labelClass="justify-center" value="duplicate">
+                  {duplicateCount}
+                </Radio>
               </TableBodyCell>
               <TableBodyCell>
-                <Radio bind:group={filterBy} labelClass="justify-center" value="error"
-                  >{failureCount}</Radio
-                >
+                <Radio bind:group={filterBy} labelClass="justify-center" value="error">
+                  {failureCount}
+                </Radio>
               </TableBodyCell>
               <TableBodyCell>
-                <Radio bind:group={filterBy} labelClass="justify-center" value="total"
-                  >{uploadInfo.length}</Radio
-                >
+                <Radio bind:group={filterBy} labelClass="justify-center" value="total">
+                  {uploadInfo.length}
+                </Radio>
               </TableBodyCell>
             </TableBodyRow>
           </TableBody>

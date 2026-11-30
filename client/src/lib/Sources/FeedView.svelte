@@ -167,7 +167,8 @@
             color="light"
             disabled={subscribedFeeds.length === 0 || isSubscribingAll || isUnSubscribingAll}
             size="sm"
-            >Unsubscribe all
+          >
+            Unsubscribe all
             {#if isUnSubscribingAll}
               <Spinner color="gray" size="4"></Spinner>
             {/if}
@@ -214,34 +215,33 @@
               class={`${tdClass} break-all whitespace-normal`}
             >
               {#if edit && feed.enable}
-                <button onclick={async () => await clickFeed(feed)} aria-label="View feed details"
-                  >{feed.url}</button
-                >
+                <button onclick={async () => await clickFeed(feed)} aria-label="View feed details">
+                  {feed.url}
+                </button>
               {:else}
                 <span class="text-amber-600">
                   {feed.url}
                 </span>
               {/if}
             </TableBodyCell>
-            <TableBodyCell class={tdClass}
-              ><Select
+            <TableBodyCell class={tdClass}>
+              <Select
                 items={logLevels}
                 bind:value={feed.log_level}
                 onchange={async () => await updateFeed(feed)}
-              /></TableBodyCell
-            >
+              />
+            </TableBodyCell>
             {#if edit && !feed.enable}
               <TableBodyCell class={tdClass}>N/A</TableBodyCell>
             {:else}
-              <TableBodyCell class={tdClass}
-                ><Input bind:value={feed.label} oninput={async () => await updateFeed(feed)}
-                ></Input></TableBodyCell
-              >
+              <TableBodyCell class={tdClass}>
+                <Input bind:value={feed.label} oninput={async () => await updateFeed(feed)}></Input>
+              </TableBodyCell>
             {/if}
             {#if edit}
-              <TableBodyCell class={tdClass}
-                >{(feed.stats?.downloading ?? 0) + "/" + (feed.stats?.waiting ?? 0)}</TableBodyCell
-              >
+              <TableBodyCell class={tdClass}>
+                {(feed.stats?.downloading ?? 0) + "/" + (feed.stats?.waiting ?? 0)}
+              </TableBodyCell>
               <TableBodyCell class={tdClass}>
                 <Circle pack={feed.healthy ? "filled" : "basic"} />
               </TableBodyCell>

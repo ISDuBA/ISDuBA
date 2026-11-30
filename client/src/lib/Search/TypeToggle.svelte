@@ -46,8 +46,10 @@
       class={`${baseClasses} ${selected === SEARCHTYPES.ADVISORY ? selectedClass : ""}`}
       onclick={() => {
         onSelect(SEARCHTYPES.ADVISORY);
-      }}>Advisories</Button
+      }}
     >
+      Advisories
+    </Button>
   {/if}
   {#if documentButtonVisible}
     <Button
@@ -56,8 +58,10 @@
       class={`${baseClasses} ${selected === SEARCHTYPES.DOCUMENT ? selectedClass : ""}`}
       onclick={() => {
         onSelect(SEARCHTYPES.DOCUMENT);
-      }}>Documents</Button
+      }}
     >
+      Documents
+    </Button>
   {/if}
   {#if eventButtonVisible}
     <Button
@@ -66,7 +70,9 @@
       class={`${baseClasses} ${selected === SEARCHTYPES.EVENT ? selectedClass : ""}`}
       onclick={() => {
         onSelect(SEARCHTYPES.EVENT);
-      }}>Events</Button
+      }}
     >
+      Events
+    </Button>
   {/if}
 </ButtonGroup>

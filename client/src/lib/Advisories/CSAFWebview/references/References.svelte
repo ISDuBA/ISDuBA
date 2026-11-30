@@ -38,19 +38,19 @@
                 text={reference.category}
               />
             </TableBodyCell>
-            <TableBodyCell class={cellStyle}
-              ><p class="mb-2">
+            <TableBodyCell class={cellStyle}>
+              <p class="mb-2">
                 <SearchableText
                   textPath={`${path}/references[${i}]/summary`}
                   text={reference.summary}
                 ></SearchableText>
               </p>
-              <Link class="underline" href={reference.url}
-                ><ArrowOutUpRightSquare />
+              <Link class="underline" href={reference.url}>
+                <ArrowOutUpRightSquare />
                 <SearchableText textPath={`${path}/references[${i}]/url`} text={reference.url}
                 ></SearchableText>
-              </Link></TableBodyCell
-            >
+              </Link>
+            </TableBodyCell>
             <TableBodyCell></TableBodyCell>
           </TableBodyRow>
         {/each}

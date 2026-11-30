@@ -316,8 +316,10 @@
                         changeWorkflowState();
                       }}
                       disabled={!selectedState}
-                      class="h-fit">Change</Button
+                      class="h-fit"
                     >
+                      Change
+                    </Button>
                   </div>
                   <ErrorMessage error={changeWorkflowStateError}></ErrorMessage>
                 </div>
@@ -347,15 +349,15 @@
               });
             }}
           ></Select>
-          <Label class="mr-3 text-nowrap"
-            >{query
+          <Label class="mr-3 text-nowrap">
+            {query
               ? "Matches per page"
               : tableType === SEARCHTYPES.ADVISORY
                 ? "Advisories per page"
                 : tableType === SEARCHTYPES.DOCUMENT
                   ? "Documents per page"
-                  : "Events per page"}</Label
-          >
+                  : "Events per page"}
+          </Label>
         </div>
       </div>
       <div>
@@ -424,9 +426,9 @@
         {/if}
         <TableHeadCell class={`px-0 ${tableHeadCellClass}`}></TableHeadCell>
         {#if areThereAnyComments}
-          <TableHeadCell class={`${tablePadding} cursor-default ${tableHeadCellClass}`}
-            >Comment</TableHeadCell
-          >
+          <TableHeadCell class={`${tablePadding} cursor-default ${tableHeadCellClass}`}>
+            Comment
+          </TableHeadCell>
         {/if}
         {#each columns as column, i (`table-1-${uid}-${i}`)}
           {#if column !== searchColumnName}
@@ -435,7 +437,8 @@
               onclick={() => {
                 switchSort(column);
               }}
-              >{getColumnDisplayName(column)}
+            >
+              {getColumnDisplayName(column)}
               <div class="flex gap-1">
                 {#if orderBy.find((c) => {
                   return c === column;
@@ -545,8 +548,8 @@
                       {/if}
                     {/await}
                   {/if}
-                </div></TableBodyCell
-              >
+                </div>
+              </TableBodyCell>
             {/if}
             {#each columns as column, i (`table-3-${uid}-${i}`)}
               {#if column !== searchColumnName}
@@ -562,52 +565,52 @@
                       {#if item[column]}
                         <SSVCBadge vector={item[column]}></SSVCBadge>
                       {/if}
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "state"}
                   <TableBodyCell class={tdClassRelative}>
                     {@render advisoryLink(item)}
                     <div class="m-2 table w-full text-wrap" title={item[column]}>
                       <WorkflowStateIcon advisoryState={item[column]} />
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "initial_release_date"}
                   <TableBodyCell class={tdClassRelative}>
                     {@render advisoryLink(item)}
                     <div class="m-2 table w-full text-wrap">
                       {item.initial_release_date?.split("T")[0]}
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "current_release_date"}
                   <TableBodyCell class={tdClassRelative}>
                     {@render advisoryLink(item)}
                     <div class="m-2 table w-full text-wrap">
                       {item.current_release_date?.split("T")[0]}
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "title"}
                   <TableBodyCell class={title + " relative"}>
                     {@render advisoryLink(item)}
                     <div class="m-2 table w-[min(250px)] text-wrap">
                       <span title={item[column]}>{item[column]}</span>
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "publisher"}
                   <TableBodyCell class={publisher + " relative"}>
                     {@render advisoryLink(item)}
                     <div class={publisher + " m-2"}>
                       <span title={item[column]}>{getPublisher(item[column], innerWidth)}</span>
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "recent"}
                   <TableBodyCell class={tdClassRelative}>
                     {@render advisoryLink(item)}
                     <div class="m-2 table w-full text-wrap">
-                      <span title={item[column]}
-                        >{item[column] ? item[column].split("T")[0] : ""}</span
-                      >
-                    </div></TableBodyCell
-                  >
+                      <span title={item[column]}>
+                        {item[column] ? item[column].split("T")[0] : ""}
+                      </span>
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "four_cves"}
                   <TableBodyCell class={tdClassRelative}>
                     {#if !(item[column] && item[column][0] && item[column].length > 1)}
@@ -651,8 +654,8 @@
                           {/if}
                         {/if}
                       </div>
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else if column === "critical"}
                   <TableBodyCell class={tdClassRelative}>
                     {@render advisoryLink(item)}
@@ -663,15 +666,15 @@
                     {@render advisoryLink(item)}
                     <div class="m-2 table w-40 text-wrap">
                       {item[column] ?? ""}
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {:else}
                   <TableBodyCell class={tdClassRelative}>
                     {@render advisoryLink(item)}
                     <div class="m-2 table w-full text-wrap">
                       {item[column] ?? ""}
-                    </div></TableBodyCell
-                  >
+                    </div>
+                  </TableBodyCell>
                 {/if}
               {/if}
             {/each}

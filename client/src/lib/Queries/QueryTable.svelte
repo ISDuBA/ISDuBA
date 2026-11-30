@@ -175,16 +175,16 @@
     <Table hoverable={true} border={false}>
       <TableHead class="dark:bg-gray-800">
         <TableHeadCell class={tablePadding}></TableHeadCell>
-        <TableHeadCell class={tablePadding} onclick={() => {}}
-          >Name
+        <TableHeadCell class={tablePadding} onclick={() => {}}>
+          Name
           {#if orderBy == "name"}
             <CaretUp />
           {:else if orderBy == "-name"}
             <CaretDown />
           {/if}
         </TableHeadCell>
-        <TableHeadCell class={tablePadding} onclick={() => {}}
-          >Description
+        <TableHeadCell class={tablePadding} onclick={() => {}}>
+          Description
           {#if orderBy == "description"}
             <CaretUp />
           {:else if orderBy == "-description"}
@@ -211,7 +211,8 @@
               }}
               class:cursor-pointer={true}
               class:motion-safe:animate-pulse-fast={newQueries.map((q) => q.id).includes(query.id)}
-              ><TableBodyCell class={tdClass}>
+            >
+              <TableBodyCell class={tdClass}>
                 {#if isAllowedToEdit}
                   <Img
                     src="grid-dots-vertical-rounded.svg"
@@ -224,9 +225,9 @@
                   <span class="columnName">{query.name ?? "-"}</span>
                 </div>
               </TableBodyCell>
-              <TableBodyCell class={tdClass}
-                ><div class="text-wrap break-all">{query.description ?? "-"}</div></TableBodyCell
-              >
+              <TableBodyCell class={tdClass}>
+                <div class="text-wrap break-all">{query.description ?? "-"}</div>
+              </TableBodyCell>
               <TableBodyCell class={tdClass}>
                 <CCheckbox
                   onChanged={() => {

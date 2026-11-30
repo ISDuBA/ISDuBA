@@ -352,8 +352,9 @@
                   <Link
                     class="text-primary-700 dark:text-primary-400 hover:underline"
                     href={`/#/advisories/${encodeURIComponent(d.publisher)}/${encodeURIComponent(d.tracking_id)}/documents/${d.document_id}`}
-                    >{d.tracking_id}</Link
                   >
+                    {d.tracking_id}
+                  </Link>
                   {@render generalInformation(
                     d.state,
                     d.tracking_version,

@@ -87,11 +87,11 @@
 <TableBodyCell class={tdClass}>
   <div class="flex flex-col">
     <div class="flex flex-row items-baseline">
-      <small class="w-40 text-xs text-slate-400" title={comment.time}
-        >{getReadableDateString(comment.time, intlFormat)}</small
-      >
-      <small class="ml-1 flex-grow"
-        >{fullHistory ? `Comment (${comment.commentator})` : `${comment.commentator}`}
+      <small class="w-40 text-xs text-slate-400" title={comment.time}>
+        {getReadableDateString(comment.time, intlFormat)}
+      </small>
+      <small class="ml-1 flex-grow">
+        {fullHistory ? `Comment (${comment.commentator})` : `${comment.commentator}`}
       </small>
       <small class="ml-1 text-xs">
         {#if comment.documentVersion}

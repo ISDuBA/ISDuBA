@@ -646,9 +646,9 @@
                   </div>
                   <div>
                     <DescriptionList tag="dt" class={dtClass}>Last updated</DescriptionList>
-                    <DescriptionList tag="dd" class={ddClass}
-                      >{metadata.aggregator.last_updated}</DescriptionList
-                    >
+                    <DescriptionList tag="dd" class={ddClass}>
+                      {metadata.aggregator.last_updated}
+                    </DescriptionList>
                   </div>
                   <div>
                     <DescriptionList tag="dt" class={dtClass}>Namespace</DescriptionList>
@@ -656,15 +656,15 @@
                   </div>
                   <div>
                     <DescriptionList tag="dt" class={dtClass}>Contact details</DescriptionList>
-                    <DescriptionList tag="dd" class={ddClass}
-                      >{data.contact_details}</DescriptionList
-                    >
+                    <DescriptionList tag="dd" class={ddClass}>
+                      {data.contact_details}
+                    </DescriptionList>
                   </div>
                   <div>
                     <DescriptionList tag="dt" class={dtClass}>Issuing authority</DescriptionList>
-                    <DescriptionList tag="dd" class={ddClass}
-                      >{data.issuing_authority}</DescriptionList
-                    >
+                    <DescriptionList tag="dd" class={ddClass}>
+                      {data.issuing_authority}
+                    </DescriptionList>
                   </div>
                 {/if}
               </List>
@@ -721,9 +721,9 @@
                       </div>
                       <div>
                         <DescriptionList tag="dt" class={dtClass}>Role</DescriptionList>
-                        <DescriptionList tag="dd" class={ddClass}
-                          >{entry.role.label}</DescriptionList
-                        >
+                        <DescriptionList tag="dd" class={ddClass}>
+                          {entry.role.label}
+                        </DescriptionList>
                       </div>
                     </List>
                     {#each entry.availableSources as source (source.id)}
@@ -772,8 +772,8 @@
       <div class="min-h-64">
         {#if !showCreateForm}
           <Button class="mt-3 mb-2 w-fit" onclick={toggleCreateForm}>
-            <Plus class="me-2" />New aggregator</Button
-          >
+            <Plus class="me-2" />New aggregator
+          </Button>
         {/if}
         {#if showCreateForm}
           <form transition:scale onsubmit={submitAggregator} class={formClass}>

@@ -83,8 +83,8 @@
       <tbody>
         <tr>
           <td>Product reference</td>
-          <td
-            ><A
+          <td>
+            <A
               class="text-primary-700 dark:text-primary-400"
               id={crypto.randomUUID()}
               href={`${basePath}product-${encodeURIComponent(relation.product_reference)}`}
@@ -98,8 +98,8 @@
         </tr>
         <tr>
           <td>Relates to</td>
-          <td
-            ><A
+          <td>
+            <A
               class="text-primary-700 dark:text-primary-400"
               id={crypto.randomUUID()}
               href={`${basePath}product-${encodeURIComponent(relation.relates_to_product_reference)}`}

@@ -192,17 +192,17 @@
                   {:else if activity.event === "change_comment"}
                     {activity.actor} changed a comment
                   {:else if activity.event === "state_change"}
-                    {activity.actor} changed the state to <CBadge color="dark"
-                      >{activity.event_state}</CBadge
-                    >
+                    {activity.actor} changed the state to <CBadge color="dark">
+                      {activity.event_state}
+                    </CBadge>
                   {/if}
                 </span>
               {/snippet}
               {#if activity.event === "add_comment" || activity.event == "change_comment"}
                 <div>
-                  <span class="block overflow-hidden text-nowrap text-ellipsis italic"
-                    >{activity.message ?? "Message undefined"}</span
-                  >
+                  <span class="block overflow-hidden text-nowrap text-ellipsis italic">
+                    {activity.message ?? "Message undefined"}
+                  </span>
                 </div>
               {:else}
                 <div>
