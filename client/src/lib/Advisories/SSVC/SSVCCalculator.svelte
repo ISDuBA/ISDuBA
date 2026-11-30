@@ -340,8 +340,10 @@
           disabled={!isVectorInputValid}
           size="xs"
           class="h-8"
-          onclick={() => saveSSVC(vectorInput)}>Save</Button
+          onclick={() => saveSSVC(vectorInput)}
         >
+          Save
+        </Button>
       </div>
     </div>
   {:else}
@@ -350,9 +352,9 @@
         <Label class="mb-4">Evaluate a SSVC</Label>
       </div>
       <div class="w-full">
-        <span class="pt-[0.3rem] font-mono text-gray-400" color="gray"
-          >Step {currentStep + 1}/{steps.length}</span
-        >
+        <span class="pt-[0.3rem] font-mono text-gray-400" color="gray">
+          Step {currentStep + 1}/{steps.length}
+        </span>
         <StepIndicator
           clickable={false}
           glow={false}
@@ -380,7 +382,8 @@
                     title={option.description}
                     onclick={() => selectOption(option)}
                     class="h-6"
-                    >{option.label}
+                  >
+                    {option.label}
                   </Button>
                 {/each}
               </div>
@@ -393,8 +396,10 @@
                       outline
                       title={option.description}
                       size="xs"
-                      onclick={() => selectOption(option)}>{option.label}</Button
+                      onclick={() => selectOption(option)}
                     >
+                      {option.label}
+                    </Button>
                   {/each}
                   or
                   <Button
@@ -403,8 +408,10 @@
                     size="xs"
                     onclick={() => {
                       isComplex = true;
-                    }}>Custom</Button
+                    }}
                   >
+                    Custom
+                  </Button>
                 </div>
               {:else}
                 <ComplexDecision children={mainDecisions[currentStep].children} {decisionPoints}
@@ -412,8 +419,8 @@
               {/if}
             {/if}
           {:else if result}
-            <Label
-              >Result:
+            <Label>
+              Result:
               <span style={resultStyle}>{result.label}</span>
             </Label>
             <Label class="text-xs text-gray-400">{vector}</Label>
@@ -443,8 +450,10 @@
                   }
                 }}
                 class="h-6 p-3"
-                title="Calculate">Save</Button
+                title="Calculate"
               >
+                Save
+              </Button>
             {/if}
             <Button
               color="light"
@@ -455,8 +464,10 @@
                 resetUserDecisions();
                 startedCalculation = false;
                 isEditing = false;
-              }}>Cancel</Button
+              }}
             >
+              Cancel
+            </Button>
           </div>
         </div>
       </div>

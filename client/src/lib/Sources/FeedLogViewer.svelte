@@ -250,9 +250,9 @@
         {#if isDownloadingLogs}
           <div class="flex items-center gap-2">
             <Spinner color="gray" size="4"></Spinner>
-            <span class="text-sm text-gray-400"
-              >Preparing logs. Depending on the amount of logs this may take a while.</span
-            >
+            <span class="text-sm text-gray-400">
+              Preparing logs. Depending on the amount of logs this may take a while.
+            </span>
           </div>
         {/if}
       </div>
@@ -362,13 +362,13 @@
         {#snippet mainSlot()}
           {#each logs as log, index (`feedlogviewer-${uid}-${index}`)}
             <tr>
-              <TableBodyCell class={`${tdClass} min-w-[170pt] align-baseline`}
-                >{log.time}</TableBodyCell
-              >
+              <TableBodyCell class={`${tdClass} min-w-[170pt] align-baseline`}>
+                {log.time}
+              </TableBodyCell>
               <TableBodyCell class={`${tdClass} align-baseline`}>{log.level}</TableBodyCell>
-              <TableBodyCell class={`${tdClass} break-all whitespace-normal`}
-                >{log.msg}</TableBodyCell
-              >
+              <TableBodyCell class={`${tdClass} break-all whitespace-normal`}>
+                {log.msg}
+              </TableBodyCell>
             </tr>
           {/each}
         {/snippet}

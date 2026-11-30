@@ -239,8 +239,10 @@
         deleteQuery();
       }}
       color="red"
-      class="me-2">Yes, I'm sure</Button
+      class="me-2"
     >
+      Yes, I'm sure
+    </Button>
     <Button color="alternative">No, cancel</Button>
   </div>
 </Modal>
@@ -300,8 +302,9 @@
         title="Global"
         isAllowedToEdit={appStore.isAdmin()}
       >
-        <Button class="mt-3 mb-2 w-fit" href="/#/queries/new"><Plus class="me-2" />New query</Button
-        >
+        <Button class="mt-3 mb-2 w-fit" href="/#/queries/new">
+          <Plus class="me-2" />New query
+        </Button>
       </QueryTable>
     {/if}
   </div>

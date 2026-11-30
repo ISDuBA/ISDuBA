@@ -101,8 +101,10 @@
               class={`mr-3 h-7 py-1 text-xs ${renderAllCVEs ? "bg-gray-200 hover:bg-gray-100 dark:bg-gray-600 dark:hover:bg-gray-700" : ""}`}
               onclick={() => {
                 renderAllCVEs = !renderAllCVEs;
-              }}><span class="text-nowrap">All CVEs ({productLines[0].length - 2})</span></Button
+              }}
             >
+              <span class="text-nowrap">All CVEs ({productLines[0].length - 2})</span>
+            </Button>
           </div>
         {/if}
       </div>
@@ -114,8 +116,10 @@
             {#if index == 0}
               <TableHeadCell
                 class="sticky left-0 z-30 bg-white align-bottom font-normal text-nowrap dark:bg-gray-800"
-                padding={tablePadding}>{column.content}</TableHeadCell
+                padding={tablePadding}
               >
+                {column.content}
+              </TableHeadCell>
             {:else if index == 1}
               <TableHeadCell
                 class="bg-white font-normal text-nowrap dark:bg-gray-800"
@@ -142,8 +146,9 @@
                           class={innerLinkStyle}
                           id={crypto.randomUUID()}
                           href={basePath + "cve-" + encodeURIComponent(column.content)}
-                          >{column.content}</Link
                         >
+                          {column.content}
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -162,7 +167,8 @@
                           class={innerLinkStyle}
                           id={crypto.randomUUID()}
                           href={basePath + "cve-" + encodeURIComponent(column.content)}
-                          >{column.content}
+                        >
+                          {column.content}
                         </Link>
                       </div>
                     </div>
@@ -183,11 +189,12 @@
                         id={crypto.randomUUID()}
                         href={basePath + "product-" + encodeURIComponent(column.content)}
                         class={innerLinkStyle}
-                        >{getProductsByID()[column.content]}
+                      >
+                        {getProductsByID()[column.content]}
                         ({column.content.length > 20
                           ? column.content.substring(0, 20) + "..."
-                          : column.content})</Link
-                      >
+                          : column.content})
+                      </Link>
                     </div>
                   </TableBodyCell>
                 {:else if column.content === "N.A" && ((!renderAllCVEs && fourCVEs.includes(column.name)) || column.name === "Total")}

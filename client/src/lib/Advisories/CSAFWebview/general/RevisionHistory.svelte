@@ -55,14 +55,14 @@
                   textPath={`/document/tracking/revision_history[${reversedIndex}]/summary`}
                 />
               </TableBodyCell>
-              <TableBodyCell class={baseCellStyle}
-                >{#if entry.legacy_version}
+              <TableBodyCell class={baseCellStyle}>
+                {#if entry.legacy_version}
                   <SearchableText
                     text={entry.legacy_version}
                     textPath={`/document/tracking/revision_history[${reversedIndex}]/legacy_version`}
                   />
-                {/if}</TableBodyCell
-              >
+                {/if}
+              </TableBodyCell>
             </TableBodyRow>
           {/each}
         {/if}

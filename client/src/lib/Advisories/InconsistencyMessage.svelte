@@ -91,7 +91,8 @@
         <br />
         <A
           href={`#/advisories/${params.publisherNamespace}/${params.trackingID}/documents/${advisoryVersions[0].id}`}
-          >/advisories/{params.publisherNamespace}/{params.trackingID}/documents/{advisoryVersions[0]
+        >
+          /advisories/{params.publisherNamespace}/{params.trackingID}/documents/{advisoryVersions[0]
             .id}
         </A>
       </P>
@@ -104,7 +105,8 @@
             <Li>
               <A
                 href={`#/advisories/${params.publisherNamespace}/${params.trackingID}/documents/${version.id}`}
-                >/advisories/{params.publisherNamespace}/{params.trackingID}/documents/{version.id}
+              >
+                /advisories/{params.publisherNamespace}/{params.trackingID}/documents/{version.id}
               </A>
             </Li>
           {/each}

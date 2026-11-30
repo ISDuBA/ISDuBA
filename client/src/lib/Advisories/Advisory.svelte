@@ -657,8 +657,10 @@
     size="xs"
     onclick={() => {
       appStore.setDocument(exampleDoc as unknown as CSAFDocumentv2_1);
-    }}>Example Doc CSAF 2.1</Button
+    }}
   >
+    Example Doc CSAF 2.1
+  </Button>
 </div>
 <div
   class="relative grid h-fit w-full grow grid-rows-[auto_minmax(100px,_1fr)] gap-y-2 px-2 lg:h-full"
@@ -734,9 +736,9 @@
         class="grid grid-cols-1 justify-start gap-2 md:justify-between lg:grid-cols-[minmax(100px,_1fr)_500px]"
       >
         <div class="flex flex-col gap-2">
-          <Label class="mt-4 max-w-full hyphens-auto text-gray-600 [word-wrap:break-word]"
-            >{csafDocument.publisher ? csafDocument.publisher.name : ""}</Label
-          >
+          <Label class="mt-4 max-w-full hyphens-auto text-gray-600 [word-wrap:break-word]">
+            {csafDocument.publisher ? csafDocument.publisher.name : ""}
+          </Label>
         </div>
         <div class="mt-4 flex h-fit flex-row gap-2 self-center">
           <WorkflowStates {advisoryState} updateStateFn={updateState}></WorkflowStates>
@@ -774,11 +776,11 @@
             </div>
             {#if isCommentingAllowed}
               <div class="mt-6">
-                <Label class="mb-2" for="comment-textarea"
-                  >{advisoryState === ARCHIVED && appStore.isEditor()
+                <Label class="mb-2" for="comment-textarea">
+                  {advisoryState === ARCHIVED && appStore.isEditor()
                     ? "Reactivate with comment"
-                    : "New Comment"}</Label
-                >
+                    : "New Comment"}
+                </Label>
                 <CommentTextArea
                   onFocus={() => {
                     commentFocus = true;
@@ -830,8 +832,8 @@
                         class="h-7 py-1 text-xs"
                         onclick={() => (openForwardModal = true)}
                       >
-                        Forward document</Button
-                      >
+                        Forward document
+                      </Button>
                     {/if}
                   </div>
                 {/snippet}

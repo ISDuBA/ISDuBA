@@ -76,8 +76,8 @@
       <tbody>
         <tr>
           <td>Beginning product reference</td>
-          <td
-            ><A
+          <td>
+            <A
               class="text-primary-700 dark:text-primary-400"
               id={crypto.randomUUID()}
               href={`${basePath}product-${encodeURIComponent(productPath.beginning_product_reference)}`}

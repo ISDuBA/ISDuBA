@@ -446,8 +446,10 @@
             setSearchParameters({ advanced: !$state.snapshot(advanced) });
           }}
           checked={advanced}
-          class="ml-3">Advanced</Toggle
+          class="ml-3"
         >
+          Advanced
+        </Toggle>
       </div>
     </div>
     <Button onclick={resetSearch} color="light" size="sm">Reset search</Button>

@@ -243,8 +243,10 @@
           displayActiveHighlight = false;
           inputChange();
         }}
-        bind:checked={source.active}>Active</CCheckbox
+        bind:checked={source.active}
       >
+        Active
+      </CCheckbox>
     {/if}
   </div>
   <Accordion>
@@ -342,12 +344,12 @@
       <Label>Options</Label>
       <div class="mb-3 flex w-full gap-4">
         <CCheckbox onChanged={inputChange} bind:checked={source.strict_mode}>Strict mode</CCheckbox>
-        <CCheckbox onChanged={inputChange} bind:checked={source.secure}
-          >Check TLS certificates</CCheckbox
-        >
-        <CCheckbox onChanged={inputChange} bind:checked={source.signature_check}
-          >Check document OpenPGP signature</CCheckbox
-        >
+        <CCheckbox onChanged={inputChange} bind:checked={source.secure}>
+          Check TLS certificates
+        </CCheckbox>
+        <CCheckbox onChanged={inputChange} bind:checked={source.signature_check}>
+          Check document OpenPGP signature
+        </CCheckbox>
       </div>
 
       <Label>Ignore patterns</Label>

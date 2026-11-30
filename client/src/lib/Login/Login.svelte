@@ -97,17 +97,17 @@
       </div>
       <Card class="p-4 sm:p-6 md:p-8">
         <div class="flex flex-col gap-4">
-          <P class="flex flex-col"
-            ><span><b>Server URL:</b>&nbsp;{appStore.getKeycloakURL()}</span><span
-              ><b>Realm:</b>&nbsp;{appStore.getKeycloakRealm()}</span
-            ></P
-          >
+          <P class="flex flex-col">
+            <span><b>Server URL:</b>&nbsp;{appStore.getKeycloakURL()}</span><span>
+              <b>Realm:</b>&nbsp;{appStore.getKeycloakRealm()}
+            </span>
+          </P>
           {#if appStore.state.app.userManager && !appStore.state.app.isUserLoggedIn}
             {#if appStore.state.app.sessionExpired}
               <div class="flex items-center gap-2 text-orange-700 dark:text-yellow-400">
                 <MessageExclamation />
-                <span
-                  >Your session is expired: {appStore.state.app.sessionExpiredMessage ||
+                <span>
+                  Your session is expired: {appStore.state.app.sessionExpiredMessage ||
                     "Please login"}
                 </span>
               </div>
@@ -126,8 +126,10 @@
               <span class="text-right dark:text-white">
                 ISDuBA is Free Software →<A
                   href="https://github.com/ISDuBA/"
-                  class="no-underline hover:underline">Github</A
+                  class="no-underline hover:underline"
                 >
+                  Github
+                </A>
               </span>
             </div>
           </div>
@@ -145,8 +147,8 @@
               <List tag="ul" class="list-none space-y-1">
                 {#await getView() then view}
                   {#each view.entries() as [publisher, tlps], i (`login-1-${uid}-${i}`)}
-                    <Li class="ml-3"
-                      >{publisher === "*" ? "all" : publisher}:
+                    <Li class="ml-3">
+                      {publisher === "*" ? "all" : publisher}:
                       {#each tlps as tlp, j (`login-2-${uid}-${j}`)}
                         <div
                           class={getTLPClass(tlp)}
