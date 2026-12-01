@@ -135,7 +135,7 @@
           </div>
         </div>
       </Card>
-      {#if appStore.state.app.isUserLoggedIn && !appStore.state.app.sessionExpired}
+      {#if appStore.state.app.isUserLoggedIn || !appStore.state.app.sessionExpired}
         <div class="mt-4 flex w-full flex-row gap-4">
           <div class="flex flex-grow flex-col">
             <span class="text-xl">User:</span>
