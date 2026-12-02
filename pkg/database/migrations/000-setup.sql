@@ -43,14 +43,26 @@ $$ LANGUAGE SQL IMMUTABLE;
 
 CREATE FUNCTION max_cvss2_score(jsonb) RETURNS float AS $$
     SELECT max(a::float) FROM
-        jsonb_path_query(
-            $1, '$.vulnerabilities[*].scores[*].cvss_v2.baseScore') a
+        jsonb_path_query($1,
+            CASE $1 #>> '{document,csaf_version}'
+                WHEN '2.1' THEN  '$.vulnerabilities[*].metrics[*].content.cvss_v2.baseScore'::jsonpath
+                ELSE '$.vulnerabilities[*].scores[*].cvss_v2.baseScore'::jsonpath
+            END) a
 $$ LANGUAGE SQL IMMUTABLE;
 
 CREATE FUNCTION max_cvss3_score(jsonb) RETURNS float AS $$
     SELECT max(a::float) FROM
+        jsonb_path_query($1,
+            CASE $1 #>> '{document,csaf_version}'
+                WHEN '2.1' THEN  '$.vulnerabilities[*].metrics[*].content.cvss_v3.baseScore'::jsonpath
+                ELSE '$.vulnerabilities[*].scores[*].cvss_v3.baseScore'::jsonpath
+            END) a
+$$ LANGUAGE SQL IMMUTABLE;
+
+CREATE FUNCTION max_cvss4_score(jsonb) RETURNS float AS $$
+    SELECT max(a::float) FROM
         jsonb_path_query(
-            $1, '$.vulnerabilities[*].scores[*].cvss_v3.baseScore') a
+            $1, '$.vulnerabilities[*].metrics[*].content.cvss_v4.baseScore') a
 $$ LANGUAGE SQL IMMUTABLE;
 
 CREATE FUNCTION first_four_cves(jsonb) RETURNS jsonb AS $$
@@ -98,9 +110,11 @@ CREATE TABLE documents (
                 GENERATED ALWAYS AS (max_cvss2_score(document)) STORED,
     cvss_v3_score float
                 GENERATED ALWAYS AS (max_cvss3_score(document)) STORED,
+    cvss_v4_score float
+                GENERATED ALWAYS AS (max_cvss4_score(document)) STORED,
     critical    float
                 GENERATED ALWAYS AS (
-                    coalesce(max_cvss3_score(document), max_cvss2_score(document))) STORED,
+                    coalesce(max_cvss4_score(document), max_cvss3_score(document), max_cvss2_score(document))) STORED,
     four_cves   jsonb
                 GENERATED ALWAYS AS (first_four_cves(document)) STORED,
     -- The data
@@ -191,6 +205,7 @@ CREATE INDEX initial_release_date_idx ON documents (initial_release_date);
 
 CREATE INDEX documents_cvss2_idx ON documents(coalesce(cvss_v2_score, '0'::double precision) DESC);
 CREATE INDEX documents_cvss3_idx ON documents(coalesce(cvss_v3_score, '0'::double precision) DESC);
+CREATE INDEX documents_cvss4_idx ON documents(coalesce(cvss_v4_score, '0'::double precision) DESC);
 CREATE INDEX documents_critical_idx ON documents(coalesce(critical, '0'::double precision) DESC);
 
 CREATE TABLE unique_texts (
@@ -615,8 +630,8 @@ DO $$
 DECLARE
     -- See explanation for definer in docs/developer/queries.md
     default_definer constant varchar = 'system-default';
-    default_advisory_columns text array default Array['cvss_v3_score', 'cvss_v2_score', 'comments', 'critical', 'id', 'recent', 'versions', 'title', 'publisher', 'ssvc', 'state', 'tracking_id'];
-    default_event_columns text array default Array['cvss_v3_score', 'cvss_v2_score', 'comments', 'critical', 'id', 'title', 'publisher', 'ssvc', 'tracking_id', 'event', 'event_state', 'time', 'actor', 'comments_id'];
+    default_advisory_columns text array default Array['cvss_v4_score', 'cvss_v3_score', 'cvss_v2_score', 'comments', 'critical', 'id', 'recent', 'versions', 'title', 'publisher', 'ssvc', 'state', 'tracking_id'];
+    default_event_columns text array default Array['cvss_v4_score', 'cvss_v3_score', 'cvss_v2_score', 'comments', 'critical', 'id', 'title', 'publisher', 'ssvc', 'tracking_id', 'event', 'event_state', 'time', 'actor', 'comments_id'];
 BEGIN
     INSERT INTO stored_queries (definer, global, name, description, query, columns, dashboard, role) VALUES(default_definer, true, 'Admin-advisories-global-default', 'To delete', '$state delete workflow =', default_advisory_columns, true, 'admin');
     INSERT INTO stored_queries (definer, global, name, description, query, columns, orders, dashboard, role, kind) VALUES(default_definer, true, 'Admin-recent-global-default', 'Recent changes', '$event import_document events != me mentioned me involved or and now 168h duration - $time <= $actor me !=', default_event_columns, '{"-time"}', true, 'admin', 'events');

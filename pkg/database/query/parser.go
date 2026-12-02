@@ -111,6 +111,7 @@ var documentColumns = []documentColumn{
 	{"ssvc", stringType, docAdvEvtModes, false, ssvcHistoryTable},
 	{"cvss_v2_score", floatType, docAdvEvtModes, false, documentsTable},
 	{"cvss_v3_score", floatType, docAdvEvtModes, false, documentsTable},
+	{"cvss_v4_score", floatType, docAdvEvtModes, false, documentsTable},
 	{"critical", floatType, docAdvEvtModes, false, documentsTable},
 	{"four_cves", stringType, docAdvEvtModes, true, documentsTable},
 	{"comments", intType, docAdvEvtModes, false, documentsTable},

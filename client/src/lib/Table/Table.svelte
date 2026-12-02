@@ -177,6 +177,7 @@
       tlp: "TLP",
       cvss_v2_score: "CVSS2",
       cvss_v3_score: "CVSS3",
+      cvss_v4_score: "CVSS4",
       ssvc: "SSVC",
       four_cves: "CVES",
       state: "STATE"
@@ -553,7 +554,7 @@
             {/if}
             {#each columns as column, i (`table-3-${uid}-${i}`)}
               {#if column !== searchColumnName}
-                {#if column === "cvss_v3_score" || column === "cvss_v2_score"}
+                {#if column === "cvss_v4_score" || column === "cvss_v3_score" || column === "cvss_v2_score"}
                   <TableBodyCell class={tdClassRelative}>
                     {@render advisoryLink(item)}
                     <CVSS baseScore={item[column]}></CVSS>

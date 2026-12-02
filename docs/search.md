@@ -90,11 +90,12 @@ More Examples:
 | `initial_release_date` | `timestamp` | :white_check_mark: | :white_check_mark: | :white_check_mark: | `/document/tracking/initial_release_date`                       |
 | `rev_history_length`   | `integer`   | :white_check_mark: | :white_check_mark: | :white_check_mark: | Length of the revision history                                  |
 | `title`                | `string`    | :white_check_mark: | :white_check_mark: | :white_check_mark: | `/document/title`                                               |
-| `tlp`                  | `string`    | :white_check_mark: | :white_check_mark: | :white_check_mark: | `/document/distribution/tlp/label`, `WHITE` as `CLEAR`                              |
+| `tlp`                  | `string`    | :white_check_mark: | :white_check_mark: | :white_check_mark: | `/document/distribution/tlp/label`, `WHITE` as `CLEAR`          |
 | `ssvc`                 | `string`    | :white_check_mark: | :white_check_mark: | :white_check_mark: | SSVC score of this document                                     |
-| `cvss_v2_score`        | `float`     | :white_check_mark: | :white_check_mark: | :white_check_mark: | `max(/document/vulnerabilities[*]/scores[*]/cvss_v2/baseScore)` |
-| `cvss_v3_score`        | `float`     | :white_check_mark: | :white_check_mark: | :white_check_mark: | `max(/document/vulnerabilities[*]/scores[*]/cvss_v3_scorecore)` |
-| `critical`             | `float`     | :white_check_mark: | :white_check_mark: | :white_check_mark: | `coalesce(cvss_v3_score, cvss_v2_score)`                        |
+| `cvss_v2_score`        | `float`     | :white_check_mark: | :white_check_mark: | :white_check_mark: | CSAF 2.0: `max(/vulnerabilities[*]/scores[*]/cvss_v2/baseScore)`, CSAF 2.1: `max(/vulnerabilities[*]/metrics[*]/content/cvss_v2/baseScore)` |
+| `cvss_v3_score`        | `float`     | :white_check_mark: | :white_check_mark: | :white_check_mark: | CSAF 2.0: `max(/vulnerabilities[*]/scores[*]/cvss_v3_baseScore)`, CSAF 2.1: `max(/vulnerabilities[*]/metrics[*]/content/cvss_v3/baseScore)` |
+| `cvss_v4_score`        | `float`     | :white_check_mark: | :white_check_mark: | :white_check_mark: | CSAF 2.1: `max(/vulnerabilities[*]/metrics[*]/content/cvss_v4_baseScore)` |
+| `critical`             | `float`     | :white_check_mark: | :white_check_mark: | :white_check_mark: | `coalesce(cvss_v4_score, cvss_v3_score, cvss_v2_score)`         |
 | `comments`             | `integer`   | :white_check_mark: | :white_check_mark: | :white_check_mark: | Number of comments of document/advisory                         |
 | `state`                | `workflow`  | :x:                | :white_check_mark: | :x:                | State of advisory                                               |
 | `recent`               | `timestamp` | :x:                | :white_check_mark: | :x:                | Timestamp of recent event of advisory                           |

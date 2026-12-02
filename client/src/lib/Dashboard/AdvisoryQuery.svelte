@@ -40,6 +40,7 @@
     "title",
     "comments",
     "critical",
+    "cvss_v4_score",
     "cvss_v3_score",
     "cvss_v2_score",
     "publisher",
