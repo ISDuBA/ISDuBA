@@ -5,9 +5,12 @@
 --
 -- SPDX-FileCopyrightText: 2026 German Federal Office for Information Security (BSI) <https://www.bsi.bund.de>
 -- Software-Engineering: 2026 Intevation GmbH <https://intevation.de>
+
 ALTER TABLE documents
-ALTER COLUMN tlp
-SET EXPRESSION AS (CASE document #>> '{document,distribution,tlp,label}'
-                       WHEN 'WHITE' THEN 'CLEAR'
-                       ELSE document #>> '{document,distribution,tlp,label}'
-                   END);
+ALTER COLUMN tlp SET EXPRESSION AS (
+    CASE document #>> '{document,distribution,tlp,label}'
+        WHEN 'WHITE'
+            THEN 'CLEAR'
+        ELSE document #>> '{document,distribution,tlp,label}'
+    END
+);
