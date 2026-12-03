@@ -228,7 +228,9 @@
                       <Heart />
                       <Minus />
                     {:else}
-                      {@render symbol(column.content)}
+                      {#each column.content as char, k (`productvulnerabilities-5-${uid}-${k}`)}
+                        {@render symbol(char)}
+                      {/each}
                     {/if}
                   </TableBodyCell>
                 {/if}
