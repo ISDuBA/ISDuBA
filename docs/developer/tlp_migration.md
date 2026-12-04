@@ -52,9 +52,9 @@ example configuration) and source manager needs it explicitly in `publishers_tlp
 
 1. Run the database migration to change `documents.tlp` column for already existing
    CSAF 2.0 documents. Depending on the amount of entries, this can take some time.
-2. Replace `WHITE` by `CLEAR` in Keycloak groups and in `publishers_tlps` config
-   settings. This is important for the hard transition.
-3. Add `AMBER+STRICT` to Keycloak groups and to `publishers_tlps`.
+2. Replace `WHITE` by `CLEAR` in the TLP attribute of all Keycloak groups and in `publishers_tlps`
+   in the toml config file. This is important for the hard transition.
+3. Add a new group for `AMBER+STRICT` in Keycloak and to `publishers_tlps`.
 4. Check stored queries for `WHITE`, they no longer match any advisory:
    `SELECT id, name, query FROM stored_queries WHERE query LIKE '%WHITE%';`
 
