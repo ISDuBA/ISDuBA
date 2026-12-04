@@ -13,7 +13,7 @@
   import { Table, TableBody, TableHead, TableHeadCell } from "flowbite-svelte";
   import { tablePadding, type TableHeader } from "./defaults";
   import type { Snippet } from "svelte";
-  import { CaretDown, CaretUp } from "@boxicons/svelte";
+  import { ArrowDownAZ, ArrowUpAZ } from "@boxicons/svelte";
   interface Props {
     title?: string;
     headers?: TableHeader[];
@@ -23,6 +23,7 @@
     containerClass?: string;
     tableContainerClass?: string;
     tableClass?: string;
+    orderBy?: string[];
     tableHeadSlot?: Snippet;
     bottomSlot?: Snippet;
     headerRightSlot?: Snippet;
@@ -38,6 +39,7 @@
     containerClass = "mb-6",
     tableClass = "h-fit w-fit border-separate border-spacing-0",
     tableContainerClass = "relative",
+    orderBy = $bindable([]),
     tableHeadSlot = undefined,
     bottomSlot = undefined,
     headerRightSlot = undefined,
@@ -47,7 +49,19 @@
 
   const uid = $props.id();
 
-  let orderBy = $state("");
+  const onClickedTableHeader = (header: TableHeader) => {
+    if (header.sortable && header.attribute) {
+      const index = orderBy.findIndex((c) => c === header.attribute);
+      const minusIndex = orderBy.findIndex((c) => c === `-${header.attribute}`);
+      if (index === -1 && minusIndex === -1) {
+        orderBy.push(header.attribute);
+      } else if (index !== -1) {
+        orderBy[index] = `-${header.attribute}`;
+      } else if (minusIndex !== -1) {
+        orderBy = orderBy.toSpliced(minusIndex, 1);
+      }
+    }
+  };
 </script>
 
 <div class={containerClass}>
@@ -81,13 +95,20 @@
         {@render tableHeadSlot()}
       {:else if headers}
         {#each headers as header, i (`customtable-${uid}-${i}`)}
-          <TableHeadCell class={header.class ?? tablePadding} onclick={() => {}}>
-            <span>{header.label}</span>
-            {#if orderBy == header.attribute}
-              <CaretUp />
-            {:else if orderBy == `-${header.attribute}`}
-              <CaretDown />
-            {/if}
+          <TableHeadCell
+            class={header.class ?? tablePadding + (header.sortable ? " cursor-pointer" : "")}
+            onclick={() => {
+              onClickedTableHeader(header);
+            }}
+          >
+            <div class="flex gap-2">
+              <span>{header.label}</span>
+              {#if header.attribute !== undefined && orderBy.includes(header.attribute)}
+                <ArrowDownAZ />
+              {:else if header.attribute !== undefined && orderBy.includes(`-${header.attribute}`)}
+                <ArrowUpAZ />
+              {/if}
+            </div>
             {#if header.progressDuration}
               <div class="mt-1 h-1 min-h-1">
                 <div class="progressmeter">
