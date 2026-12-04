@@ -34,6 +34,43 @@
 
   let sources: Source[] = $state([]);
   let statsComponents: { [idToRole: string]: SourceBasicStats } = $state({});
+  let orderBy: string[] = $state([]);
+
+  const compareSources = (a: Source, b: Source, orders: string[]): 1 | -1 | 0 => {
+    const order = orders[0];
+    const attr = order.startsWith("-") ? order.replace("-", "") : order;
+    const attributes = [a[attr], b[attr]];
+    if (attributes[0] === attributes[1]) {
+      if (orders.length === 1) return 0;
+      return compareSources(a, b, orders.slice(1));
+    }
+    if (typeof attributes[0] === "string" && typeof attributes[1] === "string") {
+      attributes[0] = attributes[0].toLowerCase();
+      attributes[1] = attributes[1].toLowerCase();
+    }
+    const sorted = attributes.sort();
+    if (order.startsWith("-")) {
+      sorted.reverse();
+    }
+    if (
+      (typeof a[attr] === "string" && sorted[0] === a[attr].toLowerCase()) ||
+      sorted[0] === a[attr]
+    )
+      return -1;
+    return 1;
+  };
+
+  const sortSources = (attributes: string[], sources: Source[]): Source[] => {
+    return sources.toSorted((a, b) => {
+      return compareSources(a, b, attributes);
+    });
+  };
+
+  let orderedSources: Source[] = $derived.by(() => {
+    if (orderBy.length === 0) return sources;
+    const sortedSources: Source[] = $state.snapshot(sources);
+    return sortSources($state.snapshot(orderBy), sortedSources);
+  });
 
   async function getMessage() {
     const response = await request("api/sources/message", "GET");
@@ -83,7 +120,7 @@
 
   let tableHeaders = $derived([
     { label: "", attribute: "icon" },
-    { label: "Name", attribute: "name" },
+    { label: "Name", attribute: "name", sortable: true },
     { label: "Domain/PMD", attribute: "url" },
     { label: "Active", attribute: "active" },
     { label: "Loading/Queued", attribute: "stats" },
@@ -132,9 +169,9 @@
       </Button>
     {/if}
     {#if appStore.isAuditor() || appStore.isEditor() || appStore.isSourceManager()}
-      <CustomTable title="CSAF Provider" headers={tableHeaders}>
+      <CustomTable title="CSAF Provider" headers={tableHeaders} bind:orderBy>
         {#snippet mainSlot()}
-          {#each sources as source, index (index)}
+          {#each orderedSources as source, index (index)}
             <tr
               onclick={() => {
                 if (appStore.isSourceManager()) {
@@ -207,7 +244,7 @@
             {#if appStore.isSourceManager()}
               <Button href="/#/sources/new" class="mb-2" color="primary">
                 <Plus />
-                <span>Add source</span>
+                <span class="ml-1">Add source</span>
               </Button>
             {/if}
             <ErrorMessage error={sourcesError}></ErrorMessage>

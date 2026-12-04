@@ -19,6 +19,7 @@ type TableHeader = {
   attribute: string | undefined;
   class?: string;
   clickCallBack?: () => void;
+  sortable?: boolean;
   progressDuration?: number;
 };
 

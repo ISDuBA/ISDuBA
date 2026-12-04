@@ -39,6 +39,7 @@ type Source = {
   };
 
   healthy?: boolean;
+  [key: string]: any;
 };
 
 type SourceConfig = {
