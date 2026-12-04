@@ -19,7 +19,7 @@ These scripts install the following:
  * curl
  * sed
  * tar
- * Java 21 runtime environment
+ * Java 25 runtime environment
  * the latest go version
  * graphviz
  * swag
