@@ -207,7 +207,7 @@
             {#if appStore.isSourceManager()}
               <Button href="/#/sources/new" class="mb-2" color="primary">
                 <Plus />
-                <span>Add source</span>
+                <span class="ml-1">Add source</span>
               </Button>
             {/if}
             <ErrorMessage error={sourcesError}></ErrorMessage>
