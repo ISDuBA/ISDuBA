@@ -11,7 +11,7 @@
 <script lang="ts">
   import SectionHeader from "#lib/SectionHeader.svelte";
   import { Table, TableBody, TableHead, TableHeadCell } from "flowbite-svelte";
-  import { tablePadding, type TableHeader } from "./defaults";
+  import { getColumnOrder, tablePadding, type TableHeader } from "./defaults";
   import type { Snippet } from "svelte";
   import { ArrowDownAZ, ArrowUpAZ } from "@boxicons/svelte";
   interface Props {
@@ -101,13 +101,16 @@
               onClickedTableHeader(header);
             }}
           >
-            <div class="flex gap-2">
-              <span>{header.label}</span>
-              {#if header.attribute !== undefined && orderBy.includes(header.attribute)}
-                <ArrowDownAZ />
-              {:else if header.attribute !== undefined && orderBy.includes(`-${header.attribute}`)}
-                <ArrowUpAZ />
-              {/if}
+            <div class="flex items-center gap-2">
+              <div>{header.label}</div>
+              <div class="flex items-center gap-1">
+                {#if header.attribute !== undefined && orderBy.includes(header.attribute)}
+                  <ArrowDownAZ />
+                {:else if header.attribute !== undefined && orderBy.includes(`-${header.attribute}`)}
+                  <ArrowUpAZ />
+                {/if}
+                <div>{getColumnOrder(orderBy, header.attribute ?? "")}</div>
+              </div>
             </div>
             {#if header.progressDuration}
               <div class="mt-1 h-1 min-h-1">

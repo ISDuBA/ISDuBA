@@ -26,7 +26,8 @@
     title,
     publisher,
     searchColumnName,
-    tdClass
+    tdClass,
+    getColumnOrder
   } from "#lib/Table/defaults.ts";
   import { Spinner } from "flowbite-svelte";
   import { request } from "#lib/request.ts";
@@ -228,20 +229,6 @@
 
   const onDeleted = async () => {
     dataChanged();
-  };
-
-  const getColumnOrder = (orderBy: string[], column: string): string => {
-    let index = orderBy.indexOf(column);
-    let indexMinus = orderBy.indexOf("-" + column);
-
-    if (indexMinus >= 0) {
-      return indexMinus + 1 + "";
-    }
-    if (index >= 0) {
-      return index + 1 + "";
-    }
-
-    return "";
   };
 </script>
 
