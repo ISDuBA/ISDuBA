@@ -772,7 +772,7 @@
       <div class="min-h-64">
         {#if !showCreateForm}
           <Button class="mt-3 mb-2 w-fit" onclick={toggleCreateForm}>
-            <Plus class="me-2" />New aggregator
+            <Plus class="me-1" />New aggregator
           </Button>
         {/if}
         {#if showCreateForm}
