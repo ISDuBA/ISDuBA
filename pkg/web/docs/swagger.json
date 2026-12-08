@@ -2203,20 +2203,20 @@
                     },
                     {
                         "enum": [
+                            1,
                             0,
                             1,
                             2,
-                            3,
-                            1
+                            3
                         ],
                         "type": "integer",
                         "format": "int32",
                         "x-enum-varnames": [
+                            "defaultSourcesFeedLogLevel",
                             "DebugFeedLogLevel",
                             "InfoFeedLogLevel",
                             "WarnFeedLogLevel",
-                            "ErrorFeedLogLevel",
-                            "defaultSourcesFeedLogLevel"
+                            "ErrorFeedLogLevel"
                         ],
                         "name": "log_level",
                         "in": "formData"
@@ -3719,7 +3719,13 @@
         "config.Client": {
             "type": "object",
             "properties": {
+                "about_text": {
+                    "type": "string"
+                },
                 "idle_timeout": {
+                    "type": "integer"
+                },
+                "import_stats_interval": {
                     "type": "integer"
                 },
                 "keycloak_client_id": {
@@ -3740,18 +3746,18 @@
             "type": "integer",
             "format": "int32",
             "enum": [
+                1,
                 0,
                 1,
                 2,
-                3,
-                1
+                3
             ],
             "x-enum-varnames": [
+                "defaultSourcesFeedLogLevel",
                 "DebugFeedLogLevel",
                 "InfoFeedLogLevel",
                 "WarnFeedLogLevel",
-                "ErrorFeedLogLevel",
-                "defaultSourcesFeedLogLevel"
+                "ErrorFeedLogLevel"
             ]
         },
         "forwarder.ForwardTarget": {
@@ -3982,26 +3988,34 @@
             "type": "string",
             "enum": [
                 "WHITE",
+                "CLEAR",
                 "GREEN",
                 "AMBER",
+                "AMBER+STRICT",
                 "RED"
             ],
             "x-enum-comments": {
                 "TLPAmber": "TLPAmber represents TLP:AMBER",
+                "TLPAmberStrict": "TLPAmberStrict represents TLP:AMBER+STRICT",
+                "TLPClear": "TLPClear represents TLP:CLEAR (replaces WHITE with TLP 2.0)",
                 "TLPGreen": "TLPGreen represents TLP:GREEN",
                 "TLPRed": "TLPRed   represents TLP:RED",
-                "TLPWhite": "TLPWhite represents TLP:WHITE"
+                "TLPWhite": "TLPWhite represents TLP:WHITE (treated as TLPClear internally)"
             },
             "x-enum-descriptions": [
-                "TLPWhite represents TLP:WHITE",
+                "TLPWhite represents TLP:WHITE (treated as TLPClear internally)",
+                "TLPClear represents TLP:CLEAR (replaces WHITE with TLP 2.0)",
                 "TLPGreen represents TLP:GREEN",
                 "TLPAmber represents TLP:AMBER",
+                "TLPAmberStrict represents TLP:AMBER+STRICT",
                 "TLPRed   represents TLP:RED"
             ],
             "x-enum-varnames": [
                 "TLPWhite",
+                "TLPClear",
                 "TLPGreen",
                 "TLPAmber",
+                "TLPAmberStrict",
                 "TLPRed"
             ]
         },
