@@ -29,6 +29,7 @@ kcadm.sh update clients/$id --target-realm=isduba \
   --set rootUrl=$client_hostname_url \
   --set "redirectUris=[\"$client_hostname_url/*\"]" \
   --set 'attributes={
+    "access.token.signed.response.alg" : "RS256",
     "oidc.ciba.grant.enabled" : "false",
     "post.logout.redirect.uris" : "+",
     "oauth2.device.authorization.grant.enabled" : "false",
