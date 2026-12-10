@@ -43,6 +43,8 @@ const (
 	sub
 	mul
 	div
+	cve
+	ilikeCVE
 )
 
 type valueType int
@@ -190,6 +192,10 @@ func (et exprType) String() string {
 		return "*"
 	case div:
 		return "/"
+	case cve:
+		return "cve"
+	case ilikeCVE:
+		return "ilikecve"
 	default:
 		return fmt.Sprintf("unknown expression type %d", et)
 	}

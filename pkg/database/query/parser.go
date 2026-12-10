@@ -165,6 +165,8 @@ var (
 		"involved":   (*Parser).pushInvolved,
 		"search":     (*Parser).pushSearch,
 		"as":         (*Parser).pushAs,
+		"cve":        pushTypedCVE(cve),
+		"ilikecve":   pushTypedCVE(ilikeCVE),
 	}
 	// action is for fast looking up actions along the parser mode.
 	action = map[ParserMode]map[string]func(*Parser, *stack){
@@ -617,6 +619,19 @@ func (p *Parser) pushAs(st *stack) {
 	srch.alias = alias.stringValue
 	srch.intValue = int64(len(p.aliases))
 	p.aliases[alias.stringValue] = srch
+}
+
+func pushTypedCVE(typ exprType) func(*Parser, *stack) {
+	return func(p *Parser, st *stack) {
+		value := st.pop()
+		value.checkValueType(stringType)
+		p.UsedSources.add(documentsTable)
+		st.push(&Expr{
+			exprType:  typ,
+			valueType: boolType,
+			children:  []*Expr{value},
+		})
+	}
 }
 
 func (p *Parser) parse(input string) (*Expr, error) {

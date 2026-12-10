@@ -3726,7 +3726,13 @@ const docTemplate = `{
         "config.Client": {
             "type": "object",
             "properties": {
+                "about_text": {
+                    "type": "string"
+                },
                 "idle_timeout": {
+                    "type": "integer"
+                },
+                "import_stats_interval": {
                     "type": "integer"
                 },
                 "keycloak_client_id": {
