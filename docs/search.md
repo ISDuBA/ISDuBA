@@ -75,6 +75,9 @@ More Examples:
 - `now 24h duration 31 integer * - $recent <= me mentioned me involved or and`
   Useful in advisory mode to figure out the advisories which had an event (importing, commenting, SSVCing, etc.)
   in the last 31 days and where I was metioned in the comments or I triggered an event by myself.
+- `"CVE-2026-1234" cve` Documents with this exact CVE.
+- `"CVE-2026" ilikecve` Documents with CVEs containing `CVE-2026`.
+- `"CVE-2026-1234" cve not` Documents not containing this CVE.
 
 ## <a name="section_columns"></a> Columns
 
@@ -140,6 +143,8 @@ More Examples:
 | `involved`   | `string`              | `bool` Checks if argument as actor has triggered an event on document/advisory                            |
 | `search`     | `string`              | `bool` Full text search argument in all text of the document                                              |
 | `as`         | `search``string`      | `bool` Executes search `search` and stores the result in a new virtual column named after second argument |
+| `cve`        | `string`              | `bool` Is there a vulnerability in vulnerabilities whose `cve` property is equal to the argument?         |
+| `ilikecve`   | `string`              | `bool` Is there a vulnerability in vulnerabilities whose `cve` property is like the argument?             |
 
 For operators with **A** **B** arguments there is following type compatibilty matrix:
 
