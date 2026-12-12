@@ -65,9 +65,9 @@
     {/if}
   {/if}
   {#if entry.feedsSubscribed === 0 && appStore.isSourceManager()}
-    <Button href={`/#/sources/new/${encodeURIComponent(entry.url)}`} color="primary" size="xs">
+    <Button href={`/#/sources/new/${encodeURIComponent(entry.url)}`} color="primary">
       <Plus />
-      <span>As new source</span>
+      <span class="ml-1">As new source</span>
     </Button>
   {/if}
 </div>

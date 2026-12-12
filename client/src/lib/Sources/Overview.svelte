@@ -34,6 +34,69 @@
 
   let sources: Source[] = $state([]);
   let statsComponents: { [idToRole: string]: SourceBasicStats } = $state({});
+  let orderBy: string[] = $state([]);
+
+  const compareSourcesByQueue = (a: Source, b: Source): 1 | -1 | 0 => {
+    if (a.stats && b.stats) {
+      return a.stats.waiting > b.stats.waiting ? -1 : 1;
+    }
+    return 0;
+  };
+
+  const compareSourcesByDownloading = (a: Source, b: Source): 1 | -1 | 0 => {
+    if (a.stats && b.stats) {
+      return a.stats.downloading > b.stats.downloading ? -1 : 1;
+    }
+    return 0;
+  };
+
+  const compareSources = (a: Source, b: Source, orders: string[]): 1 | -1 | 0 => {
+    const order = orders[0];
+    const attr = order.startsWith("-") ? order.replace("-", "") : order;
+    // The source for manual imports has value "manual.invalid" for the domain which is not displayed to the user (or displayed as empty string)
+    let attrA = a[attr];
+    let attrB = b[attr];
+    if (a[attr] === "manual.invalid") {
+      attrA = "";
+      attrB = "";
+    }
+    let stateResult;
+    if (order === "stats") {
+      stateResult = compareSourcesByDownloading(a, b);
+      if (stateResult === 0) {
+        stateResult = compareSourcesByQueue(a, b);
+      }
+      return stateResult;
+    }
+    const attributes = [attrA, attrB];
+    if (stateResult === 0 || attrA === attrB) {
+      if (orders.length === 1) return 0;
+      return compareSources(a, b, orders.slice(1));
+    }
+    if (typeof attrA === "string") {
+      attributes[0] = attributes[0].toLowerCase();
+      attributes[1] = attributes[1].toLowerCase();
+    }
+    const sorted = attributes.sort();
+    if (order.startsWith("-")) {
+      sorted.reverse();
+    }
+    if ((typeof attrA === "string" && sorted[0] === attrA.toLowerCase()) || sorted[0] === attrA)
+      return -1;
+    return 1;
+  };
+
+  const sortSources = (attributes: string[], sources: Source[]): Source[] => {
+    return sources.toSorted((a, b) => {
+      return compareSources(a, b, attributes);
+    });
+  };
+
+  let orderedSources: Source[] = $derived.by(() => {
+    if (orderBy.length === 0) return sources;
+    const sortedSources: Source[] = $state.snapshot(sources);
+    return sortSources($state.snapshot(orderBy), sortedSources);
+  });
 
   async function getMessage() {
     const response = await request("api/sources/message", "GET");
@@ -83,11 +146,11 @@
 
   let tableHeaders = $derived([
     { label: "", attribute: "icon" },
-    { label: "Name", attribute: "name" },
-    { label: "Domain/PMD", attribute: "url" },
-    { label: "Active", attribute: "active" },
-    { label: "Loading/Queued", attribute: "stats" },
-    { label: "Healthy", attribute: "healthy" },
+    { label: "Name", attribute: "name", sortable: true },
+    { label: "Domain/PMD", attribute: "url", sortable: true },
+    { label: "Active", attribute: "active", sortable: true },
+    { label: "Loading/Queued", attribute: "stats", sortable: true },
+    { label: "Healthy", attribute: "healthy", sortable: true },
     ...(appStore.getImportStatsInterval() > 0
       ? [
           {
@@ -132,9 +195,9 @@
       </Button>
     {/if}
     {#if appStore.isAuditor() || appStore.isEditor() || appStore.isSourceManager()}
-      <CustomTable title="CSAF Provider" headers={tableHeaders}>
+      <CustomTable title="CSAF Provider" headers={tableHeaders} bind:orderBy>
         {#snippet mainSlot()}
-          {#each sources as source, index (index)}
+          {#each orderedSources as source, index (index)}
             <tr
               onclick={() => {
                 if (appStore.isSourceManager()) {
@@ -207,7 +270,7 @@
             {#if appStore.isSourceManager()}
               <Button href="/#/sources/new" class="mb-2" color="primary">
                 <Plus />
-                <span>Add source</span>
+                <span class="ml-1">Add source</span>
               </Button>
             {/if}
             <ErrorMessage error={sourcesError}></ErrorMessage>

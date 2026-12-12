@@ -19,7 +19,30 @@ type TableHeader = {
   attribute: string | undefined;
   class?: string;
   clickCallBack?: () => void;
+  sortable?: boolean;
   progressDuration?: number;
 };
 
-export { tdClass, tablePadding, title, publisher, searchColumnName, type TableHeader };
+const getColumnOrder = (orderBy: string[], column: string): string => {
+  const index = orderBy.indexOf(column);
+  const indexMinus = orderBy.indexOf("-" + column);
+
+  if (indexMinus >= 0) {
+    return indexMinus + 1 + "";
+  }
+  if (index >= 0) {
+    return index + 1 + "";
+  }
+
+  return "";
+};
+
+export {
+  getColumnOrder,
+  tdClass,
+  tablePadding,
+  title,
+  publisher,
+  searchColumnName,
+  type TableHeader
+};
