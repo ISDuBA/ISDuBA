@@ -16,7 +16,7 @@ import (
 )
 
 type (
-	// TLP represents a Traffic Light Protocol 1 value.
+	// TLP represents a Traffic Light Protocol value.
 	TLP string
 	// Publisher represents the publisher name.
 	Publisher string
@@ -26,19 +26,23 @@ type (
 
 // The different TLP levels
 const (
-	TLPWhite TLP = "WHITE" // TLPWhite represents TLP:WHITE
-	TLPGreen TLP = "GREEN" // TLPGreen represents TLP:GREEN
-	TLPAmber TLP = "AMBER" // TLPAmber represents TLP:AMBER
-	TLPRed   TLP = "RED"   // TLPRed   represents TLP:RED
+	TLPWhite       TLP = "WHITE"        // TLPWhite represents TLP:WHITE (treated as TLPClear internally)
+	TLPClear       TLP = "CLEAR"        // TLPClear represents TLP:CLEAR (replaces WHITE with TLP 2.0)
+	TLPGreen       TLP = "GREEN"        // TLPGreen represents TLP:GREEN
+	TLPAmber       TLP = "AMBER"        // TLPAmber represents TLP:AMBER
+	TLPAmberStrict TLP = "AMBER+STRICT" // TLPAmberStrict represents TLP:AMBER+STRICT
+	TLPRed         TLP = "RED"          // TLPRed   represents TLP:RED
 )
 
 // UnmarshalText implements [encoding.TextUnmarshaler].
 func (tlp *TLP) UnmarshalText(text []byte) error {
 	s := TLP(text)
 	switch s {
-	case TLPWhite, TLPGreen, TLPAmber, TLPRed:
+	case TLPClear, TLPGreen, TLPAmber, TLPAmberStrict, TLPRed:
 		*tlp = s
 		return nil
+	case TLPWhite:
+		return fmt.Errorf("TLP %q no longer supported, use %q instead", s, TLPClear)
 	default:
 		return fmt.Errorf("unknown TLP value: %q", s)
 	}
@@ -46,6 +50,11 @@ func (tlp *TLP) UnmarshalText(text []byte) error {
 
 // Allowed checks if a pair of publisher/tlp is allowed.
 func (ptlps PublishersTLPs) Allowed(publisher string, tlp TLP) bool {
+	// need alias for advisory import here,
+	// see ISDuBA/docs/developer/tlp_migration.md.
+	if tlp == TLPWhite {
+		tlp = TLPClear
+	}
 	if p, ok := ptlps[Publisher(publisher)]; ok {
 		return slices.Contains(p, tlp)
 	}

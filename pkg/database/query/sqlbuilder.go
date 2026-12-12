@@ -441,7 +441,7 @@ func (cm cteMode) ilikePIDWhere(sb *SQLBuilder, e *Expr, b *strings.Builder) {
 
 func (classicMode) orderCommon(b *strings.Builder, name string) {
 	switch name {
-	case "cvss_v2_score", "cvss_v3_score", "critical":
+	case "cvss_v2_score", "cvss_v3_score", "cvss_v4_score", "critical":
 		b.WriteString("COALESCE(")
 		b.WriteString(name)
 		b.WriteString(",0)")

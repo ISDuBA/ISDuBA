@@ -38,7 +38,7 @@
       "name": "all",
       "attributes": {
         "TLP": [
-          "{\"*\": [\"WHITE\", \"GREEN\", \"AMBER\", \"RED\"]}"
+          "{\"*\": [\"CLEAR\", \"GREEN\", \"AMBER\", \"AMBER+STRICT\", \"RED\"]}"
         ]
       }
     },
@@ -55,6 +55,22 @@
       "attributes": {
         "TLP": [
           "{\"*\": [\"AMBER\", \"RED\"]}"
+        ]
+      }
+    },
+    {
+      "name": "amberstrict",
+      "attributes": {
+        "TLP": [
+          "{\"*\": [\"AMBER+STRICT\"]}"
+        ]
+      }
+    },
+    {
+      "name": "clear",
+      "attributes": {
+        "TLP": [
+          "{\"*\": [\"CLEAR\"]}"
         ]
       }
     },
@@ -91,18 +107,10 @@
       }
     },
     {
-      "name": "white",
+      "name": "cleargreen",
       "attributes": {
         "TLP": [
-          "{\"*\": [\"WHITE\"]}"
-        ]
-      }
-    },
-    {
-      "name": "whitegreen",
-      "attributes": {
-        "TLP": [
-          "{\"*\": [\"WHITE\", \"GREEN\"]}"
+          "{\"*\": [\"CLEAR\", \"GREEN\"]}"
         ]
       }
     }
@@ -258,6 +266,28 @@
       ]
     },
     {
+      "username": "amberstrict",
+      "enabled": true,
+      "firstName": "Amber",
+      "lastName": "Bernstein-Strenger",
+      "email": "ambstr@example.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "amberstrict",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-isduba",
+        "editor"
+      ],
+      "groups": [
+        "/amberstrict"
+      ]
+    },
+    {
       "username": "augustus",
       "enabled": true,
       "firstName": "Augustus",
@@ -299,6 +329,28 @@
       ],
       "groups": [
         "/all"
+      ]
+    },
+    {
+      "username": "clear",
+      "enabled": true,
+      "firstName": "Clear",
+      "lastName": "Klar",
+      "email": "clear@example.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "clear",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-isduba",
+        "editor"
+      ],
+      "groups": [
+        "/clear"
       ]
     },
     {
@@ -430,7 +482,7 @@
         "editor"
       ],
       "groups": [
-        "/whitegreen"
+        "/cleargreen"
       ]
     },
     {
@@ -590,28 +642,6 @@
       ],
       "groups": [
         "/all"
-      ]
-    },
-    {
-      "username": "white",
-      "enabled": true,
-      "firstName": "White",
-      "lastName": "Weiss",
-      "email": "whi@example.com",
-      "emailVerified": true,
-      "credentials": [
-        {
-          "type": "password",
-          "value": "white",
-          "temporary": false
-        }
-      ],
-      "realmRoles": [
-        "default-roles-isduba",
-        "editor"
-      ],
-      "groups": [
-        "/white"
       ]
     }
   ]
