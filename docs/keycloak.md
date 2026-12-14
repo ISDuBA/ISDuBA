@@ -20,6 +20,7 @@ A realm needs to be created. This realm must be used in [the keycloak section of
 ### auth
 
 An `auth` client within the [ISDuBA realm](#isduba-realm) has to be created.
+ISDuBA expects access tokens in compact JWT format, signed with either `RS256` or `ES256`.
 After creation, make sure to set the following values:
 
  * Client ID must be set to the same value as used within the config's client keycloak_client_id, the standard being `auth`
