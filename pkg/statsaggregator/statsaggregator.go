@@ -73,12 +73,12 @@ func (sa *StatsAggregator) aggregate(ctx context.Context) error {
 		}
 
 		y, m, d := time.Now().Add(-sa.cfg.Delay).In(sa.cfg.Location).Date()
-		current_day := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+		currentDay := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
 
-		for fromDay.Before(current_day) {
+		for fromDay.Before(currentDay) {
 			toDay := fromDay.AddDate(0, 0, sa.cfg.BatchSize)
-			if toDay.After(current_day) {
-				toDay = current_day
+			if toDay.After(currentDay) {
+				toDay = currentDay
 			}
 			if _, err := conn.Exec(saCtx, aggregateSQL, sa.dayInTimezone(fromDay), sa.dayInTimezone(toDay), sa.cfg.Timezone); err != nil {
 				return err
