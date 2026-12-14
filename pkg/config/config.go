@@ -148,6 +148,15 @@ type Pprof struct {
 	URL string `toml:"url" json:"url"`
 }
 
+// StatsAggregator are the config options for the statsaggregator.
+type StatsAggregator struct {
+	Timezone  string         `toml:"timezone"`
+	Interval  time.Duration  `toml:"interval"`
+	Delay     time.Duration  `toml:"delay"`
+	BatchSize int            `toml:"batch_size"`
+	Location  *time.Location `toml:"-"`
+}
+
 // Config are all the configuration options.
 type Config struct {
 	General         General                     `toml:"general"`
@@ -163,6 +172,7 @@ type Config struct {
 	Forwarder       Forwarder                   `toml:"forwarder"`
 	Aggregators     Aggregators                 `toml:"aggregators"`
 	Pprof           Pprof                       `toml:"pprof"`
+	StatsAggregator StatsAggregator             `toml:"stats_aggregator"`
 }
 
 func escape(s string) string {
@@ -346,6 +356,12 @@ func Load(file string) (*Config, error) {
 		Pprof: Pprof{
 			URL: defaultPprofURL,
 		},
+		StatsAggregator: StatsAggregator{
+			Timezone:  defaultStatsAggregatorTimezone,
+			Interval:  defaultStatsAggregatorInterval,
+			Delay:     defaultStatsAggregatorDelay,
+			BatchSize: defaultStatsAggregatorBatchSize,
+		},
 	}
 	if file != "" {
 		md, err := toml.DecodeFile(file, cfg)
@@ -368,7 +384,19 @@ func Load(file string) (*Config, error) {
 }
 
 func (cfg *Config) validate() error {
-	return cfg.Forwarder.validate()
+	if err := cfg.Forwarder.validate(); err != nil {
+		return err
+	}
+	return cfg.StatsAggregator.validate()
+}
+
+func (sa *StatsAggregator) validate() error {
+	loc, err := time.LoadLocation(sa.Timezone)
+	if err != nil {
+		return fmt.Errorf("could not read time zone info: %w", err)
+	}
+	sa.Location = loc
+	return nil
 }
 
 func (f *Forwarder) validate() error {
@@ -486,5 +514,9 @@ func (cfg *Config) fillFromEnv() error {
 		envStore{"ISDUBA_AGGREGATORS_TIMEOUT", storeDuration(&cfg.Aggregators.Timeout)},
 		envStore{"ISDUBA_AGGREGATORS_UPDATE_INTERVAL", storeDuration(&cfg.Aggregators.UpdateInterval)},
 		envStore{"ISDUBA_PPROF_URL", storeString(&cfg.Pprof.URL)},
+		envStore{"ISDUBA_STATS_AGGREGATOR_TIMEZONE", storeString(&cfg.StatsAggregator.Timezone)},
+		envStore{"ISDUBA_STATS_AGGREGATOR_INTERVAL", storeDuration(&cfg.StatsAggregator.Interval)},
+		envStore{"ISDUBA_STATS_AGGREGATOR_DELAY", storeDuration(&cfg.StatsAggregator.Delay)},
+		envStore{"ISDUBA_STATS_AGGREGATOR_BATCH_SIZE", storeInt(&cfg.StatsAggregator.BatchSize)},
 	)
 }

@@ -146,3 +146,10 @@ const (
 const (
 	defaultPprofURL = ""
 )
+
+const (
+	defaultStatsAggregatorTimezone  = "Europe/Berlin"
+	defaultStatsAggregatorInterval  = 1 * time.Hour
+	defaultStatsAggregatorDelay     = 5 * time.Minute
+	defaultStatsAggregatorBatchSize = 50
+)

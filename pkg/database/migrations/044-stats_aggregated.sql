@@ -23,13 +23,13 @@ CREATE UNIQUE INDEX only_one_daily_row_per_feed ON downloads_daily (
     download_day, feeds_id
 ) NULLS NOT DISTINCT;
 
-CREATE FUNCTION update_downloads_daily(
-    from_day date, to_day date
+CREATE FUNCTION aggregate_downloads_daily(
+    from_day date, to_day date, timezone text
 ) RETURNS void AS $$
     DELETE FROM downloads_daily WHERE download_day BETWEEN from_day AND to_day;
     INSERT INTO downloads_daily
     SELECT
-        download_day,
+        date_trunc('day', time AT TIME ZONE timezone)::date,
         feeds_id,
         count(*),
         count(*) FILTER (WHERE download_failed),
@@ -41,8 +41,8 @@ CREATE FUNCTION update_downloads_daily(
         count(*) FILTER (WHERE duplicate_failed)
     FROM downloads
     WHERE
-        time >= from_day AND time < (to_day + 1)
+        time BETWEEN from_day AND to_day
     GROUP BY 1, 2;
-$$ LANGUAGE sql IMMUTABLE;
+$$ LANGUAGE sql;
 
 GRANT INSERT, DELETE, SELECT, UPDATE ON downloads_daily TO {{ .User | sanitize }};
