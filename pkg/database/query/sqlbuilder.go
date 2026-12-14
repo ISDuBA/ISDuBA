@@ -42,6 +42,7 @@ type statementMode interface {
 	involvedWhere(sb *SQLBuilder, e *Expr, b *strings.Builder)
 	ilikePNameWhere(sb *SQLBuilder, e *Expr, b *strings.Builder)
 	ilikePIDWhere(sb *SQLBuilder, e *Expr, b *strings.Builder)
+	cveWhere(sb *SQLBuilder, e *Expr, b *strings.Builder)
 	order(sb *SQLBuilder, b *strings.Builder, name string)
 }
 
@@ -476,6 +477,33 @@ func (cm cteMode) order(_ *SQLBuilder, b *strings.Builder, name string) {
 	}
 }
 
+func (sb *SQLBuilder) cveWhereCommon(e *Expr, b *strings.Builder, sm statementMode, docTable string) {
+	b.WriteString(`EXISTS(SELECT 1 FROM documents_cves ` +
+		`JOIN unique_cves ON unique_cves.id = documents_cves.cve_id ` +
+		`WHERE documents_cves.documents_id = `)
+	b.WriteString(docTable)
+	b.WriteString(`.id `)
+	b.WriteString(`AND unique_cves.cve`)
+	switch e.exprType {
+	case cve:
+		b.WriteString(` = `)
+		sb.whereRecurse(e.children[0], b, sm)
+	case ilikeCVE:
+		b.WriteString(` ILIKE ` + ilikePrefix)
+		sb.whereRecurse(e.children[0], b, sm)
+		b.WriteString(ilikeSuffix)
+	}
+	b.WriteByte(')')
+}
+
+func (cm classicMode) cveWhere(sb *SQLBuilder, e *Expr, b *strings.Builder) {
+	sb.cveWhereCommon(e, b, cm, "documents")
+}
+
+func (cm cteMode) cveWhere(sb *SQLBuilder, e *Expr, b *strings.Builder) {
+	sb.cveWhereCommon(e, b, cm, "docads")
+}
+
 // SQLBuilderOption is an option to create an SQL builder.
 type SQLBuilderOption func(*SQLBuilder)
 
@@ -717,6 +745,8 @@ func (sb *SQLBuilder) whereRecurse(e *Expr, b *strings.Builder, sm statementMode
 		sb.binaryWhere(e, b, "*", sm)
 	case div:
 		sb.binaryWhere(e, b, "/", sm)
+	case cve, ilikeCVE:
+		sm.cveWhere(sb, e, b)
 	}
 	b.WriteByte(')')
 }

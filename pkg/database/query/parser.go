@@ -165,6 +165,8 @@ var (
 		"involved":   (*Parser).pushInvolved,
 		"search":     (*Parser).pushSearch,
 		"as":         (*Parser).pushAs,
+		"cve":        pushTypedCVE(cve),
+		"ilikecve":   pushTypedCVE(ilikeCVE),
 	}
 	// action is for fast looking up actions along the parser mode.
 	action = map[ParserMode]map[string]func(*Parser, *stack){
@@ -619,6 +621,22 @@ func (p *Parser) pushAs(st *stack) {
 	p.aliases[alias.stringValue] = srch
 }
 
+func pushTypedCVE(typ exprType) func(*Parser, *stack) {
+	return func(p *Parser, st *stack) {
+		value := st.pop()
+		value.checkValueType(stringType)
+		if typ == cve && value.exprType == cnst {
+			validCVE(value.stringValue)
+		}
+		p.UsedSources.add(documentsTable)
+		st.push(&Expr{
+			exprType:  typ,
+			valueType: boolType,
+			children:  []*Expr{value},
+		})
+	}
+}
+
 func (p *Parser) parse(input string) (*Expr, error) {
 	p.aliases = nil
 
@@ -784,6 +802,14 @@ var aliasRe = regexp.MustCompile(`[a-zA-Z_0-9]+`)
 func validAlias(s string) {
 	if !aliasRe.MatchString(s) {
 		panic(parseError(fmt.Sprintf("invalid alias %q", s)))
+	}
+}
+
+var cveRe = regexp.MustCompile(`^CVE-[0-9]{4}-[0-9]{4,}$`)
+
+func validCVE(s string) {
+	if !cveRe.MatchString(s) {
+		panic(parseError(fmt.Sprintf("invalid CVE pattern %q", s)))
 	}
 }
 
