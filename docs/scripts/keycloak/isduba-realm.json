@@ -114,6 +114,7 @@
       "adminUrl": "http://localhost:5173/",
       "enabled": true,
       "publicClient": true,
+      "fullScopeAllowed": false,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
       "redirectUris": [
@@ -143,6 +144,19 @@
             "jsonType.label": "JSON"
           }
         }
+      ]
+    }
+  ],
+  "scopeMappings": [
+    {
+      "client": "auth",
+      "roles": [
+        "admin",
+        "auditor",
+        "editor",
+        "importer",
+        "reviewer",
+        "source-manager"
       ]
     }
   ],
@@ -616,3 +630,4 @@
     }
   ]
 }
+
