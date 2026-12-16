@@ -38,6 +38,7 @@ kcadm.sh update clients/$id --target-realm=isduba \
   --set 'webOrigins=["*"]' \
   --set "adminUrl=$client_hostname_url/" \
   --set publicClient=true \
+  --set fullScopeAllowed=false \
   --set standardFlowEnabled=true \
   --set directAccessGrantsEnabled=true \
   --set consentRequired=false
@@ -86,6 +87,13 @@ kcadm.sh create roles --target-realm=isduba --set name=source-manager \
   --set "description=source-manager"
 kcadm.sh create roles --target-realm=isduba --set name=importer \
   --set "description=importer"
+
+# Include only ISDuBA roles that are also assigned to the user.
+for role in admin auditor editor importer reviewer source-manager; do
+  role_json=$(kcadm.sh get roles/$role --target-realm=isduba)
+  kcadm.sh create clients/$id/scope-mappings/realm --target-realm=isduba \
+    --body "[$role_json]"
+done
 
 # Create a user
 USER_ID=$(kcadm.sh create users --target-realm isduba \

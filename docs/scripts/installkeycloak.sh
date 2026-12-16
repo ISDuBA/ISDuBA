@@ -12,7 +12,7 @@ set -euo pipefail # to exit if a command in the script fails
 
 sudo apt install -y unzip # needed to unzip the keycloak archive
 
-version="${1:-26.7.3}"
+version="${1:-26.8.2}"
 
 full="keycloak-$version.zip"
 
