@@ -82,6 +82,20 @@
     "svelte-spa-router": "^5.1.1",
     "validator": "^13.15.35"
   },
+  "overrides": {
+    "nyc": {
+      "glob": "^14.0.9",
+      "test-exclude": {
+        "minimatch": "^11.0.13"
+      }
+    },
+    "babel-plugin-istanbul": {
+      "glob": "^14.0.9",
+      "test-exclude": {
+        "minimatch": "^11.0.13"
+      }
+    }
+  },
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*",
