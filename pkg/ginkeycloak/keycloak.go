@@ -28,9 +28,13 @@ import (
 
 	"github.com/ISDuBA/ISDuBA/pkg/cache"
 	"github.com/gin-gonic/gin"
+	"github.com/go-jose/go-jose/v4"
+	"github.com/go-jose/go-jose/v4/jwt"
 	"golang.org/x/oauth2"
-	"gopkg.in/square/go-jose.v2/jwt"
 )
+
+// Bound decoding and verification work before parsing user-controlled input.
+const maxTokenBytes = 16384
 
 // ClaimMapperFunc is a custom function to map from a JWT token to a Keycloak one.
 type ClaimMapperFunc func(func(any) error, *KeycloakToken) error
@@ -187,10 +191,14 @@ func buildTokenContainer(token *oauth2.Token, cfg *Config) (*TokenContainer, err
 }
 
 func decodeToken(token *oauth2.Token, cfg *Config) (*KeycloakToken, error) {
+	if len(token.AccessToken) > maxTokenBytes {
+		return nil, errors.New("access token too large")
+	}
+
 	kct := KeycloakToken{}
 
 	var err error
-	parsedJWT, err := jwt.ParseSigned(token.AccessToken)
+	parsedJWT, err := jwt.ParseSigned(token.AccessToken, []jose.SignatureAlgorithm{jose.RS256, jose.ES256})
 	if err != nil {
 		slog.Warn("JWT not decodable", "err", err)
 		return nil, err
