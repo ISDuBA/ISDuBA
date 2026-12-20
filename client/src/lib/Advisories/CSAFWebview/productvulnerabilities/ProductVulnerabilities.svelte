@@ -124,7 +124,7 @@
           {#each headerColumns as column, index (`productvulnerabilities-${uid}-${index}`)}
             {#if index == 0}
               <TableHeadCell
-                class="sticky left-0 z-30 bg-white align-bottom font-normal text-nowrap dark:bg-gray-800"
+                class="sticky left-0 z-30 bg-white px-2 align-bottom font-normal text-nowrap dark:bg-gray-800"
                 padding={tablePadding}
               >
                 {column.content}
