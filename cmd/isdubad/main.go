@@ -29,6 +29,7 @@ import (
 	"github.com/ISDuBA/ISDuBA/pkg/database"
 	"github.com/ISDuBA/ISDuBA/pkg/forwarder"
 	"github.com/ISDuBA/ISDuBA/pkg/sources"
+	"github.com/ISDuBA/ISDuBA/pkg/statsaggregator"
 	"github.com/ISDuBA/ISDuBA/pkg/tempstore"
 	"github.com/ISDuBA/ISDuBA/pkg/version"
 	"github.com/ISDuBA/ISDuBA/pkg/web"
@@ -71,6 +72,9 @@ func run(cfg *config.Config) error {
 
 	agg := aggregators.NewManager(cfg, db)
 	go agg.Run(ctx)
+
+	statsAgg := statsaggregator.NewStatsAggregator(&cfg.StatsAggregator, db)
+	go statsAgg.Run(ctx)
 
 	// Is the remote validator configured?
 	var val csaf.RemoteValidatorWithContext
