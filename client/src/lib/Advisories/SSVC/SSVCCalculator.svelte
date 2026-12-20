@@ -280,7 +280,7 @@
 <div id="ssvc-calc" class="flex w-full flex-col">
   {#if !isEditing}
     {#if !disabled}
-      <div class="flex flex-row" transition:slide>
+      <div class="flex flex-row items-center" transition:slide>
         {#if !vectorInput}
           <div transition:slide>
             <span class="h-6 text-lg">Please enter a SSVC</span>
@@ -291,7 +291,7 @@
         {/if}
         <button
           aria-label="Edit SSVC"
-          class="mr-auto h-6"
+          class="mr-auto flex h-6 items-center"
           title="Edit SSVC"
           onclick={toggleEditing}
         >
