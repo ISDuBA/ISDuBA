@@ -81,29 +81,29 @@
 <div class="crosstable-overview mt-3 mb-3 flex flex-col">
   {#if productLines.length > 0}
     <div class="mt-3 mb-3 flex flex-row">
-      <div class="flex flex-wrap items-baseline gap-4 text-sm">
-        <div class="flex flex-row items-baseline">
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <div class="flex flex-row items-center">
           <Check />
           <span class="ml-1 text-nowrap">Fixed</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <AlertTriangle />
           <span class="ml-1 text-nowrap">Under investigation</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <X />
           <span class="ml-1 text-nowrap">Known affected</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <Minus />
           <span class="ml-1 text-nowrap">Not affected</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <Heart />
           <span class="ml-1 text-nowrap">Recommended</span>
         </div>
         {#if productLines[0].length > 6}
-          <div class="ml-auto flex flex-row items-baseline">
+          <div class="ml-auto flex flex-row items-center">
             <Button
               color="light"
               size="sm"
