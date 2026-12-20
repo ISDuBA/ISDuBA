@@ -207,31 +207,35 @@
                     </div>
                   </TableBodyCell>
                 {:else if column.content === "N.A" && ((!renderAllCVEs && fourCVEs.includes(column.name)) || column.name === "Total")}
-                  <TableBodyCell class={tdClass}>{column.content}</TableBodyCell>
+                  <TableBodyCell class={tdClass + " text-center"}>{column.content}</TableBodyCell>
                 {:else if column.content === "N.A" && renderAllCVEs && (fourCVEs.includes(column.name) || column.name === "Total")}
-                  <TableBodyCell class={tdClass}>{column.content}</TableBodyCell>
+                  <TableBodyCell class={tdClass + " text-center"}>{column.content}</TableBodyCell>
                 {:else if !renderAllCVEs && (fourCVEs.includes(column.name) || column.name === "Total")}
                   <TableBodyCell class={tdClass}>
-                    {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
-                      <Heart />
-                      <Minus />
-                    {:else}
-                      <!-- May contain more than one status and thus more than one character -->
-                      {#each column.content as char, k (`productvulnerabilities-4-${uid}-${k}`)}
-                        {@render symbol(char)}
-                      {/each}
-                    {/if}
+                    <div class="flex flex-col items-center">
+                      {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
+                        <Heart />
+                        <Minus />
+                      {:else}
+                        <!-- May contain more than one status and thus more than one character -->
+                        {#each column.content as char, k (`productvulnerabilities-4-${uid}-${k}`)}
+                          {@render symbol(char)}
+                        {/each}
+                      {/if}
+                    </div>
                   </TableBodyCell>
                 {:else if renderAllCVEs}
                   <TableBodyCell class={tdClass}>
-                    {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
-                      <Heart />
-                      <Minus />
-                    {:else}
-                      {#each column.content as char, k (`productvulnerabilities-5-${uid}-${k}`)}
-                        {@render symbol(char)}
-                      {/each}
-                    {/if}
+                    <div class="flex flex-col items-center">
+                      {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
+                        <Heart />
+                        <Minus />
+                      {:else}
+                        {#each column.content as char, k (`productvulnerabilities-5-${uid}-${k}`)}
+                          {@render symbol(char)}
+                        {/each}
+                      {/if}
+                    </div>
                   </TableBodyCell>
                 {/if}
               {/each}
