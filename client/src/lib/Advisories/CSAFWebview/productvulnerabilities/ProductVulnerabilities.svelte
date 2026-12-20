@@ -81,29 +81,29 @@
 <div class="crosstable-overview mt-3 mb-3 flex flex-col">
   {#if productLines.length > 0}
     <div class="mt-3 mb-3 flex flex-row">
-      <div class="flex flex-wrap items-baseline gap-4 text-sm">
-        <div class="flex flex-row items-baseline">
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <div class="flex flex-row items-center">
           <Check />
           <span class="ml-1 text-nowrap">Fixed</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <AlertTriangle />
           <span class="ml-1 text-nowrap">Under investigation</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <X />
           <span class="ml-1 text-nowrap">Known affected</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <Minus />
           <span class="ml-1 text-nowrap">Not affected</span>
         </div>
-        <div class="flex flex-row items-baseline">
+        <div class="flex flex-row items-center">
           <Heart />
           <span class="ml-1 text-nowrap">Recommended</span>
         </div>
         {#if productLines[0].length > 6}
-          <div class="ml-auto flex flex-row items-baseline">
+          <div class="ml-auto flex flex-row items-center">
             <Button
               color="light"
               size="sm"
@@ -124,7 +124,7 @@
           {#each headerColumns as column, index (`productvulnerabilities-${uid}-${index}`)}
             {#if index == 0}
               <TableHeadCell
-                class="sticky left-0 z-30 bg-white align-bottom font-normal text-nowrap dark:bg-gray-800"
+                class="sticky left-0 z-30 bg-white px-2 align-bottom font-normal text-nowrap dark:bg-gray-800"
                 padding={tablePadding}
               >
                 {column.content}
@@ -207,31 +207,35 @@
                     </div>
                   </TableBodyCell>
                 {:else if column.content === "N.A" && ((!renderAllCVEs && fourCVEs.includes(column.name)) || column.name === "Total")}
-                  <TableBodyCell class={tdClass}>{column.content}</TableBodyCell>
+                  <TableBodyCell class={tdClass + " text-center"}>{column.content}</TableBodyCell>
                 {:else if column.content === "N.A" && renderAllCVEs && (fourCVEs.includes(column.name) || column.name === "Total")}
-                  <TableBodyCell class={tdClass}>{column.content}</TableBodyCell>
+                  <TableBodyCell class={tdClass + " text-center"}>{column.content}</TableBodyCell>
                 {:else if !renderAllCVEs && (fourCVEs.includes(column.name) || column.name === "Total")}
                   <TableBodyCell class={tdClass}>
-                    {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
-                      <Heart />
-                      <Minus />
-                    {:else}
-                      <!-- May contain more than one status and thus more than one character -->
-                      {#each column.content as char, k (`productvulnerabilities-4-${uid}-${k}`)}
-                        {@render symbol(char)}
-                      {/each}
-                    {/if}
+                    <div class="flex flex-col items-center">
+                      {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
+                        <Heart />
+                        <Minus />
+                      {:else}
+                        <!-- May contain more than one status and thus more than one character -->
+                        {#each column.content as char, k (`productvulnerabilities-4-${uid}-${k}`)}
+                          {@render symbol(char)}
+                        {/each}
+                      {/if}
+                    </div>
                   </TableBodyCell>
                 {:else if renderAllCVEs}
                   <TableBodyCell class={tdClass}>
-                    {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
-                      <Heart />
-                      <Minus />
-                    {:else}
-                      {#each column.content as char, k (`productvulnerabilities-5-${uid}-${k}`)}
-                        {@render symbol(char)}
-                      {/each}
-                    {/if}
+                    <div class="flex flex-col items-center">
+                      {#if column.content === ProductStatusSymbol.NOT_AFFECTED + ProductStatusSymbol.RECOMMENDED}
+                        <Heart />
+                        <Minus />
+                      {:else}
+                        {#each column.content as char, k (`productvulnerabilities-5-${uid}-${k}`)}
+                          {@render symbol(char)}
+                        {/each}
+                      {/if}
+                    </div>
                   </TableBodyCell>
                 {/if}
               {/each}

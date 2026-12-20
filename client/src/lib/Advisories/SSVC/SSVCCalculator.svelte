@@ -280,7 +280,7 @@
 <div id="ssvc-calc" class="flex w-full flex-col">
   {#if !isEditing}
     {#if !disabled}
-      <div class="flex flex-row" transition:slide>
+      <div class="flex flex-row items-center" transition:slide>
         {#if !vectorInput}
           <div transition:slide>
             <span class="h-6 text-lg">Please enter a SSVC</span>
@@ -291,7 +291,7 @@
         {/if}
         <button
           aria-label="Edit SSVC"
-          class="mr-auto h-6"
+          class="mr-auto flex h-6 items-center"
           title="Edit SSVC"
           onclick={toggleEditing}
         >
@@ -427,7 +427,7 @@
           {/if}
         {/if}
         <div class="mt-4 flex flex-col">
-          <div class="ml-auto flex flex-row gap-x-3">
+          <div class="ml-auto flex flex-row items-center gap-x-3">
             {#if currentStep > 0}
               <Button color="light" size="xs" class="h-6 p-3" onclick={stepBack}>Back</Button>
             {/if}
@@ -441,6 +441,7 @@
             </Button>
             {#if isComplex || result}
               <Button
+                size="xs"
                 color={currentStep === steps.length - 1 ? "green" : "primary"}
                 onclick={() => {
                   if (currentStep === steps.length - 1) {
@@ -449,7 +450,7 @@
                     calculateComplexOption();
                   }
                 }}
-                class="h-6 p-3"
+                class="h-6 border border-transparent p-3"
                 title="Calculate"
               >
                 Save

@@ -96,8 +96,8 @@
       <div class={cellStyleKey}>Publisher namespace</div>
       <div class={cellStyleValue}>
         {#if publisherNamespace}
-          <Link href={publisherNamespace} class="underline">
-            <ArrowOutUpRightSquare />
+          <Link href={publisherNamespace} class="inline-flex items-center gap-1 underline">
+            <ArrowOutUpRightSquare class="shrink-0" />
             <SearchableText text={publisherNamespace} textPath="/document/publisher/namespace" />
           </Link>
         {/if}
@@ -163,8 +163,11 @@
         {#if appStore.state.webview.doc?.aggregateSeverity.namespace}
           <div class={cellStyleKey}>Aggregate severity namespace</div>
           <div class={cellStyleValue}>
-            <Link href={appStore.state.webview.doc?.aggregateSeverity.namespace} class="underline">
-              <ArrowOutUpRightSquare />
+            <Link
+              href={appStore.state.webview.doc?.aggregateSeverity.namespace}
+              class="inline-flex items-center gap-1 underline"
+            >
+              <ArrowOutUpRightSquare class="shrink-0" />
               <SearchableText
                 text={appStore.state.webview.doc.aggregateSeverity.namespace}
                 textPath="/document/aggregate_severity/namespace"

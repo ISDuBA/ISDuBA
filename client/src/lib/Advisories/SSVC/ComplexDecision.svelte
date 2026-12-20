@@ -50,7 +50,7 @@
                   value={option.label}
                   class="flex flex-col text-xs tracking-tight"
                 >
-                  <span class="mt-2">{option.label}</span>
+                  <span class="my-1">{option.label}</span>
                 </Radio>
               </div>
             {/each}
