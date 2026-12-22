@@ -12,7 +12,10 @@ set -euo pipefail # to exit if a command in the script fails
 
 sudo apt install -y unzip # needed to unzip the keycloak archive
 
-version="${1:-26.8.2}"
+# (limiting the filesize as precaution=
+latest_keycloak_version="$(curl --silent --max-filesize 250K https://api.github.com/repos/keycloak/keycloak/releases/latest | python -c 'import json; import sys; j=json.load(sys.stdin); print(j["tag_name"])')"
+
+version="${1:-$latest_keycloak_version}"
 
 full="keycloak-$version.zip"
 
