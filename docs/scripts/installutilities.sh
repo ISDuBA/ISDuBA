@@ -13,7 +13,7 @@ set -euo pipefail # to exit if a command in the script fails
 sudo apt-get update
 
 # Install base packages
-sudo apt install -y make bash curl sed tar
+sudo apt install -y make bash curl sed tar python3
 
 # Install Java
 sudo apt install -y openjdk-25-jre-headless
