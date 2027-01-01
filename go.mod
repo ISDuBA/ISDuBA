@@ -15,7 +15,7 @@ require (
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/ProtonMail/gopenpgp/v2 v2.11.1
 	github.com/gin-contrib/static v1.1.10
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/gocsaf/csaf/v3 v3.7.1
 	github.com/gomarkdown/markdown v0.0.0-20261215180856-35ec7f0082ab
