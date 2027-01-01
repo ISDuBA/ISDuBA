@@ -19,7 +19,7 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/gocsaf/csaf/v3 v3.7.1
 	github.com/gomarkdown/markdown v0.0.0-20261215180856-35ec7f0082ab
-	github.com/jackc/pgx/v5 v5.13.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/samber/slog-gin v1.21.1
 	github.com/sergi/go-diff v1.4.5
 	github.com/swaggo/files v1.0.1
